@@ -154,3 +154,54 @@
     color: var(--color-foreground);
   }
 }
+
+/* site-import tokens: begin (generated; re-import replaces this block) */
+/* Imported clone roles use prefixed Tailwind utilities
+   (bg-site-import-primary, text-site-import-foreground, …); edit the
+   --site-import-* variables to restyle the clone. Unprefixed roles theme new UI. */
+:root {
+  --background: oklch(0.94794 0.01824 70.24);
+  --site-import-background: oklch(0.94794 0.01824 70.24);
+  --foreground: oklch(0.34764 0.04462 6.59);
+  --site-import-foreground: oklch(0.34764 0.04462 6.59);
+  --primary: oklch(0.40931 0.07723 8.11);
+  --site-import-primary: oklch(0.40931 0.07723 8.11);
+  --primary-foreground: oklch(0.985 0 0);
+  --site-import-primary-foreground: oklch(0.985 0 0);
+  --accent: oklch(0.31874 0.05479 8.2);
+  --site-import-accent: oklch(0.31874 0.05479 8.2);
+  --border: oklch(0.44902 0.07981 7.34 / 0.25);
+  --site-import-border: oklch(0.44902 0.07981 7.34 / 0.25);
+  --muted-foreground: oklch(0.43877 0.05613 6.58);
+  --site-import-muted-foreground: oklch(0.43877 0.05613 6.58);
+  --card: oklch(0.99199 0.00734 80.72 / 0.92);
+  --site-import-card: oklch(0.99199 0.00734 80.72 / 0.92);
+  --muted: oklch(0.97535 0.00961 72.66);
+  --site-import-muted: oklch(0.97535 0.00961 72.66);
+}
+/* Design tokens captured from the imported site, registered as Tailwind
+   utilities (bg-<name>, text-<name>, font-<name>). var() values live in
+   the imported stylesheet's :root. */
+@theme inline {
+  --font-sans: "Noto Naskh Arabic", Amiri, serif;
+  --color-site-import-background: var(--site-import-background);
+  --color-site-import-foreground: var(--site-import-foreground);
+  --color-site-import-primary: var(--site-import-primary);
+  --color-site-import-primary-foreground: var(--site-import-primary-foreground);
+  --color-site-import-accent: var(--site-import-accent);
+  --color-site-import-border: var(--site-import-border);
+  --color-site-import-muted-foreground: var(--site-import-muted-foreground);
+  --color-site-import-card: var(--site-import-card);
+  --color-site-import-muted: var(--site-import-muted);
+  --color-ink: var(--ink);
+  --color-ivory: var(--ivory);
+  --color-ivory2: var(--ivory2);
+  --font-latin: var(--latin);
+  --color-line: var(--line);
+  --font-naskh: var(--naskh);
+  --color-olive: var(--olive);
+  --color-olive2: var(--olive2);
+  --font-ruq: var(--ruq);
+  --color-sage: var(--sage);
+}
+/* site-import tokens: end */

@@ -1,0 +1,89 @@
+{
+ "source": "github:invitations2/farhetna-invitation-hub-490fb5c7",
+ "capabilities": [
+  {
+   "capability": "code",
+   "source": "GitHub repo invitations2/farhetna-invitation-hub-490fb5c7: TanStack Start app (home, birthday, sebou, memories, auth, owner orders/albums) + static designer and design demos under public/",
+   "outcome": "copy as-is",
+   "status": "verified",
+   "next_action": "home, birthday, sebou, memories, sign-in, designer and sample demo pages load; 6 tests pass; three home images re-saved in this project"
+  },
+  {
+   "capability": "schema",
+   "source": "owner's own Supabase project (9 tables, functions, RLS); SQL kept in .lovable/migrate-external-project/sql",
+   "outcome": "keep on owner's Supabase until she chooses otherwise",
+   "status": "verified",
+   "next_action": "owner chose to keep her own Supabase; nothing to move"
+  },
+  {
+   "capability": "records",
+   "source": "owner's own Supabase project",
+   "outcome": "stay where they are",
+   "status": "verified",
+   "next_action": "stay on owner's Supabase"
+  },
+  {
+   "capability": "auth identities",
+   "source": "Supabase Auth email sign-in for the owner (admin)",
+   "outcome": "stay on owner's Supabase",
+   "status": "pending",
+   "next_action": "stay on owner's Supabase; owner sign-in not exercised here"
+  },
+  {
+   "capability": "authorization",
+   "source": "user_roles + has_role, _authenticated routes",
+   "outcome": "unchanged",
+   "status": "pending",
+   "next_action": "needs owner sign-in to verify"
+  },
+  {
+   "capability": "uploaded file bytes",
+   "source": "buckets songs/photos/memories on owner's Supabase",
+   "outcome": "stay where they are",
+   "status": "verified",
+   "next_action": "stay on owner's Supabase"
+  },
+  {
+   "capability": "external providers",
+   "source": "none (WhatsApp/Facebook links only)",
+   "outcome": "n/a",
+   "status": "verified",
+   "next_action": ""
+  },
+  {
+   "capability": "public endpoints",
+   "source": "src/routes/api/public/album.ts, media/$bucket/$.ts",
+   "outcome": "copied",
+   "status": "pending",
+   "next_action": "media and album cleanup routes need the owner's Supabase connected to this project (Settings → General → External Supabase)"
+  },
+  {
+   "capability": "callbacks/webhooks/schedules",
+   "source": "none",
+   "outcome": "n/a",
+   "status": "verified",
+   "next_action": ""
+  },
+  {
+   "capability": "secrets",
+   "source": "repo holds only publishable Supabase values; server key is not in the repo",
+   "outcome": "publishable values kept in code; server key requested once backend choice is made",
+   "status": "pending",
+   "next_action": "SUPABASE_* names are reserved; they arrive when the owner connects her Supabase project in Settings → General → External Supabase"
+  },
+  {
+   "capability": "cutover",
+   "source": "farhetnainvite.com references",
+   "outcome": "pending owner's address",
+   "status": "pending",
+   "next_action": "replace once the owner's address is known"
+  },
+  {
+   "capability": "verification",
+   "source": "-",
+   "outcome": "-",
+   "status": "pending",
+   "next_action": "re-test photo/song display, album cleanup and owner dashboard after Supabase is connected"
+  }
+ ]
+}

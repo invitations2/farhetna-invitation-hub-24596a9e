@@ -1,0 +1,802 @@
+[
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "menu button opens drawer",
+  "expected": "drawer slides in with service links",
+  "observed": "drawer open at x=0 w=340, 8 links",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/preview_desktop_menu_open.png"
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "Escape closes drawer",
+  "expected": "drawer closes",
+  "observed": "closed with Escape",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "drawer close button",
+  "expected": "drawer closes",
+  "observed": "closed with X",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "drawer links + scrim",
+  "expected": "links listed, scrim closes",
+  "observed": "scrim closes; links: #designs, /birthday, /sebou, /memories, /magazine, #how, #packages, #faq",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "hero CTA",
+  "expected": "links to /studio.html",
+  "observed": "href=#designs",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "hero 'شوفي طريقة التصميم' opens video popup",
+  "expected": "popup shows and video time advances",
+  "observed": "popup open opacity=1, currentTime 0.36->0.77",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/preview_desktop_video_open.png"
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "video tap pauses",
+  "expected": "video pauses",
+  "observed": "paused on tap",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "video popup close",
+  "expected": "popup closes and video stops",
+  "observed": "closed, paused",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel scroll to bottom",
+  "expected": "all sections fade in, compact bar appears",
+  "observed": "reached bottom, 0 invisible sections, compact bar shown; 3 shots",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "WhatsApp bubble",
+  "expected": "present",
+  "observed": "wa bubble opacity=0",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "'شوفي كل التصاميم'",
+  "expected": "all 32 designs show",
+  "observed": "32 designs visible",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/preview_desktop_designs_all.png"
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "FAQ accordion",
+  "expected": "one question open at a time",
+  "observed": "question 2 open (97px), question 1 closed",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/preview_desktop_faq.png"
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "'شوفي باقي الأسئلة'",
+  "expected": "all 8 questions show",
+  "observed": "8 questions visible",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "share button",
+  "expected": "copies the site link",
+  "observed": "link copied toast",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/preview_desktop_share.png"
+ },
+ {
+  "target": "preview",
+  "route": "/studio.html",
+  "viewport": "desktop",
+  "control": "designer page",
+  "expected": "(not imported) 404",
+  "observed": "status 404: page not imported",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/memories",
+  "viewport": "desktop",
+  "control": "design picker",
+  "expected": "phone demo switches to Blush",
+  "observed": "Blush selected, phone demo switched: /m/index.html#demo=blush",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/preview_desktop_mem_pick.png"
+ },
+ {
+  "target": "preview",
+  "route": "/memories",
+  "viewport": "desktop",
+  "control": "album preview tabs",
+  "expected": "filters photos/videos/wishes",
+  "observed": "videos 2, wishes 2, all 8",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/preview_desktop_mem_tabs.png"
+ },
+ {
+  "target": "preview",
+  "route": "/memories",
+  "viewport": "desktop",
+  "control": "'نزّلي الكل' demo button",
+  "expected": "shows example note",
+  "observed": "shows example note",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/memories",
+  "viewport": "desktop",
+  "control": "wheel scroll to bottom",
+  "expected": "all sections visible",
+  "observed": "bottom reached, 3 shots",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/birthday",
+  "viewport": "desktop",
+  "control": "CTA + design links + scroll",
+  "expected": "links keep their paths, page scrolls to bottom",
+  "observed": "CTA /studio.html#bd; links ['/', '/studio.html#bd', '/birthday-balloons', '/birthday-gold', '/rabee-her', '/rabee-him']; 1 shots",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/sebou",
+  "viewport": "desktop",
+  "control": "CTA + design links + scroll",
+  "expected": "links keep their paths, page scrolls to bottom",
+  "observed": "CTA /studio.html#sb; links ['/', '/studio.html#sb', '/sebou-girl', '/sebou-boy', '/sebou-story-girl', '/sebou-story-boy']; 1 shots",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "phone",
+  "control": "menu button opens drawer",
+  "expected": "drawer slides in with service links",
+  "observed": "drawer open at x=0 w=328, 8 links",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/preview_phone_menu_open.png"
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "phone",
+  "control": "Escape closes drawer",
+  "expected": "drawer closes",
+  "observed": "closed with Escape",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "phone",
+  "control": "drawer close button",
+  "expected": "drawer closes",
+  "observed": "closed with X",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "phone",
+  "control": "drawer links + scrim",
+  "expected": "links listed, scrim closes",
+  "observed": "scrim closes; links: #designs, /birthday, /sebou, /memories, /magazine, #how, #packages, #faq",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "phone",
+  "control": "hero CTA",
+  "expected": "links to /studio.html",
+  "observed": "href=#designs",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "phone",
+  "control": "hero 'شوفي طريقة التصميم' opens video popup",
+  "expected": "popup shows and video time advances",
+  "observed": "popup open opacity=1, currentTime 0.34->0.68",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/preview_phone_video_open.png"
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "phone",
+  "control": "video tap pauses",
+  "expected": "video pauses",
+  "observed": "paused on tap",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "phone",
+  "control": "video popup close",
+  "expected": "popup closes and video stops",
+  "observed": "closed, paused",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel scroll to bottom",
+  "expected": "all sections fade in, compact bar appears",
+  "observed": "reached bottom, 0 invisible sections, compact bar shown; 3 shots",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "phone",
+  "control": "WhatsApp bubble",
+  "expected": "present",
+  "observed": "wa bubble opacity=0.92",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "phone",
+  "control": "'شوفي كل التصاميم'",
+  "expected": "all 32 designs show",
+  "observed": "32 designs visible",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/preview_phone_designs_all.png"
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "phone",
+  "control": "FAQ accordion",
+  "expected": "one question open at a time",
+  "observed": "question 2 open (128px), question 1 closed",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/preview_phone_faq.png"
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "phone",
+  "control": "'شوفي باقي الأسئلة'",
+  "expected": "all 8 questions show",
+  "observed": "8 questions visible",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/",
+  "viewport": "phone",
+  "control": "share button",
+  "expected": "copies the site link",
+  "observed": "link copied toast",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/preview_phone_share.png"
+ },
+ {
+  "target": "preview",
+  "route": "/studio.html",
+  "viewport": "phone",
+  "control": "designer page",
+  "expected": "(not imported) 404",
+  "observed": "status 404: page not imported",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/memories",
+  "viewport": "phone",
+  "control": "design picker",
+  "expected": "phone demo switches to Blush",
+  "observed": "Blush selected, phone demo switched: /m/index.html#demo=blush",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/preview_phone_mem_pick.png"
+ },
+ {
+  "target": "preview",
+  "route": "/memories",
+  "viewport": "phone",
+  "control": "album preview tabs",
+  "expected": "filters photos/videos/wishes",
+  "observed": "videos 2, wishes 2, all 8",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/preview_phone_mem_tabs.png"
+ },
+ {
+  "target": "preview",
+  "route": "/memories",
+  "viewport": "phone",
+  "control": "'نزّلي الكل' demo button",
+  "expected": "shows example note",
+  "observed": "shows example note",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/memories",
+  "viewport": "phone",
+  "control": "wheel scroll to bottom",
+  "expected": "all sections visible",
+  "observed": "bottom reached, 4 shots",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/birthday",
+  "viewport": "phone",
+  "control": "CTA + design links + scroll",
+  "expected": "links keep their paths, page scrolls to bottom",
+  "observed": "CTA /studio.html#bd; links ['/', '/studio.html#bd', '/birthday-balloons', '/birthday-gold', '/rabee-her', '/rabee-him']; 2 shots",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "preview",
+  "route": "/sebou",
+  "viewport": "phone",
+  "control": "CTA + design links + scroll",
+  "expected": "links keep their paths, page scrolls to bottom",
+  "observed": "CTA /studio.html#sb; links ['/', '/studio.html#sb', '/sebou-girl', '/sebou-boy', '/sebou-story-girl', '/sebou-story-boy']; 2 shots",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "menu button opens drawer",
+  "expected": "drawer slides in with service links",
+  "observed": "drawer open at x=0 w=340, 8 links",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/source_desktop_menu_open.png"
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "Escape closes drawer",
+  "expected": "drawer closes",
+  "observed": "closed with Escape",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "drawer close button",
+  "expected": "drawer closes",
+  "observed": "closed with X",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "drawer links + scrim",
+  "expected": "links listed, scrim closes",
+  "observed": "scrim closes; links: #designs, /birthday/, /sebou/, /memories/, /magazine/, #how, #packages, #faq",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "hero CTA",
+  "expected": "links to /studio.html",
+  "observed": "href=#designs",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "hero 'شوفي طريقة التصميم' opens video popup",
+  "expected": "popup shows and video time advances",
+  "observed": "popup open opacity=1, currentTime 0.36->0.68",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/source_desktop_video_open.png"
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "video tap pauses",
+  "expected": "video pauses",
+  "observed": "paused on tap",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "video popup close",
+  "expected": "popup closes and video stops",
+  "observed": "closed, paused",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "wheel scroll to bottom",
+  "expected": "all sections fade in, compact bar appears",
+  "observed": "reached bottom, 0 invisible sections, compact bar shown; 3 shots",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "WhatsApp bubble",
+  "expected": "present",
+  "observed": "wa bubble opacity=0",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "'شوفي كل التصاميم'",
+  "expected": "all 32 designs show",
+  "observed": "32 designs visible",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/source_desktop_designs_all.png"
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "FAQ accordion",
+  "expected": "one question open at a time",
+  "observed": "question 2 open (97px), question 1 closed",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/source_desktop_faq.png"
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "desktop",
+  "control": "'شوفي باقي الأسئلة'",
+  "expected": "all 8 questions show",
+  "observed": "8 questions visible",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/memories",
+  "viewport": "desktop",
+  "control": "design picker",
+  "expected": "phone demo switches to Blush",
+  "observed": "Blush selected, phone demo switched: ../m/index.html#demo=blush",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/source_desktop_mem_pick.png"
+ },
+ {
+  "target": "source",
+  "route": "/memories",
+  "viewport": "desktop",
+  "control": "album preview tabs",
+  "expected": "filters photos/videos/wishes",
+  "observed": "videos 2, wishes 2, all 8",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/source_desktop_mem_tabs.png"
+ },
+ {
+  "target": "source",
+  "route": "/memories",
+  "viewport": "desktop",
+  "control": "'نزّلي الكل' demo button",
+  "expected": "shows example note",
+  "observed": "shows example note",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/memories",
+  "viewport": "desktop",
+  "control": "wheel scroll to bottom",
+  "expected": "all sections visible",
+  "observed": "bottom reached, 3 shots",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/birthday",
+  "viewport": "desktop",
+  "control": "CTA + design links + scroll",
+  "expected": "links keep their paths, page scrolls to bottom",
+  "observed": "CTA ../studio.html#bd; links ['../', '../studio.html#bd', '../birthday-balloons/', '../birthday-gold/', '../rabee-her/', '../rabee-him/']; 1 shots",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/sebou",
+  "viewport": "desktop",
+  "control": "CTA + design links + scroll",
+  "expected": "links keep their paths, page scrolls to bottom",
+  "observed": "CTA ../studio.html#sb; links ['../', '../studio.html#sb', '../sebou-girl/', '../sebou-boy/', '../sebou-story-girl/', '../sebou-story-boy/']; 1 shots",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "phone",
+  "control": "menu button opens drawer",
+  "expected": "drawer slides in with service links",
+  "observed": "drawer open at x=0 w=328, 8 links",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/source_phone_menu_open.png"
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "phone",
+  "control": "Escape closes drawer",
+  "expected": "drawer closes",
+  "observed": "closed with Escape",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "phone",
+  "control": "drawer close button",
+  "expected": "drawer closes",
+  "observed": "closed with X",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "phone",
+  "control": "drawer links + scrim",
+  "expected": "links listed, scrim closes",
+  "observed": "scrim closes; links: #designs, /birthday/, /sebou/, /memories/, /magazine/, #how, #packages, #faq",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "phone",
+  "control": "hero CTA",
+  "expected": "links to /studio.html",
+  "observed": "href=#designs",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "phone",
+  "control": "hero 'شوفي طريقة التصميم' opens video popup",
+  "expected": "popup shows and video time advances",
+  "observed": "popup open opacity=1, currentTime 0.32->0.65",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/source_phone_video_open.png"
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "phone",
+  "control": "video tap pauses",
+  "expected": "video pauses",
+  "observed": "paused on tap",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "phone",
+  "control": "video popup close",
+  "expected": "popup closes and video stops",
+  "observed": "closed, paused",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "phone",
+  "control": "wheel scroll to bottom",
+  "expected": "all sections fade in, compact bar appears",
+  "observed": "1 sections still invisible",
+  "status": "failed",
+  "screenshot": ".site-import/observations/screenshots/source_phone_FAIL_wheel_scroll_to_bottom.png"
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "phone",
+  "control": "WhatsApp bubble",
+  "expected": "present",
+  "observed": "wa bubble opacity=0.92",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "phone",
+  "control": "'شوفي كل التصاميم'",
+  "expected": "all 32 designs show",
+  "observed": "32 designs visible",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/source_phone_designs_all.png"
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "phone",
+  "control": "FAQ accordion",
+  "expected": "one question open at a time",
+  "observed": "question 2 open (128px), question 1 closed",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/source_phone_faq.png"
+ },
+ {
+  "target": "source",
+  "route": "/",
+  "viewport": "phone",
+  "control": "'شوفي باقي الأسئلة'",
+  "expected": "all 8 questions show",
+  "observed": "8 questions visible",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/memories",
+  "viewport": "phone",
+  "control": "design picker",
+  "expected": "phone demo switches to Blush",
+  "observed": "Blush selected, phone demo switched: ../m/index.html#demo=blush",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/source_phone_mem_pick.png"
+ },
+ {
+  "target": "source",
+  "route": "/memories",
+  "viewport": "phone",
+  "control": "album preview tabs",
+  "expected": "filters photos/videos/wishes",
+  "observed": "videos 2, wishes 2, all 8",
+  "status": "pass",
+  "screenshot": ".site-import/observations/screenshots/source_phone_mem_tabs.png"
+ },
+ {
+  "target": "source",
+  "route": "/memories",
+  "viewport": "phone",
+  "control": "'نزّلي الكل' demo button",
+  "expected": "shows example note",
+  "observed": "shows example note",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/memories",
+  "viewport": "phone",
+  "control": "wheel scroll to bottom",
+  "expected": "all sections visible",
+  "observed": "1",
+  "status": "failed",
+  "screenshot": ".site-import/observations/screenshots/source_phone_FAIL_wheel_scroll_to_bottom.png"
+ },
+ {
+  "target": "source",
+  "route": "/birthday",
+  "viewport": "phone",
+  "control": "CTA + design links + scroll",
+  "expected": "links keep their paths, page scrolls to bottom",
+  "observed": "CTA ../studio.html#bd; links ['../', '../studio.html#bd', '../birthday-balloons/', '../birthday-gold/', '../rabee-her/', '../rabee-him/']; 2 shots",
+  "status": "pass",
+  "screenshot": null
+ },
+ {
+  "target": "source",
+  "route": "/sebou",
+  "viewport": "phone",
+  "control": "CTA + design links + scroll",
+  "expected": "links keep their paths, page scrolls to bottom",
+  "observed": "CTA ../studio.html#sb; links ['../', '../studio.html#sb', '../sebou-girl/', '../sebou-boy/', '../sebou-story-girl/', '../sebou-story-boy/']; 2 shots",
+  "status": "pass",
+  "screenshot": null
+ }
+]

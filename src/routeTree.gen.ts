@@ -10,33 +10,161 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SlugRouteImport } from './routes/$slug'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as BirthdayRouteImport } from './routes/birthday'
+import { Route as MemoriesRouteImport } from './routes/memories'
+import { Route as SebouRouteImport } from './routes/sebou'
+import { Route as AuthenticatedAlbumsRouteImport } from './routes/_authenticated/albums'
+import { Route as AuthenticatedOrdersRouteImport } from './routes/_authenticated/orders'
+import { Route as ApiPublicAlbumRouteImport } from './routes/api/public/album'
+import { Route as ApiPublicMediaBucketSplatRouteImport } from './routes/api/public/media/$bucket/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SlugRoute = SlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BirthdayRoute = BirthdayRouteImport.update({
+  id: '/birthday',
+  path: '/birthday',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MemoriesRoute = MemoriesRouteImport.update({
+  id: '/memories',
+  path: '/memories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SebouRoute = SebouRouteImport.update({
+  id: '/sebou',
+  path: '/sebou',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAlbumsRoute = AuthenticatedAlbumsRouteImport.update({
+  id: '/albums',
+  path: '/albums',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedOrdersRoute = AuthenticatedOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiPublicAlbumRoute = ApiPublicAlbumRouteImport.update({
+  id: '/api/public/album',
+  path: '/api/public/album',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMediaBucketSplatRoute =
+  ApiPublicMediaBucketSplatRouteImport.update({
+    id: '/api/public/media/$bucket/$',
+    path: '/api/public/media/$bucket/$',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$slug': typeof SlugRoute
+  '/auth': typeof AuthRoute
+  '/birthday': typeof BirthdayRoute
+  '/memories': typeof MemoriesRoute
+  '/sebou': typeof SebouRoute
+  '/albums': typeof AuthenticatedAlbumsRoute
+  '/orders': typeof AuthenticatedOrdersRoute
+  '/api/public/album': typeof ApiPublicAlbumRoute
+  '/api/public/media/$bucket/$': typeof ApiPublicMediaBucketSplatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$slug': typeof SlugRoute
+  '/auth': typeof AuthRoute
+  '/birthday': typeof BirthdayRoute
+  '/memories': typeof MemoriesRoute
+  '/sebou': typeof SebouRoute
+  '/albums': typeof AuthenticatedAlbumsRoute
+  '/orders': typeof AuthenticatedOrdersRoute
+  '/api/public/album': typeof ApiPublicAlbumRoute
+  '/api/public/media/$bucket/$': typeof ApiPublicMediaBucketSplatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/$slug': typeof SlugRoute
+  '/auth': typeof AuthRoute
+  '/birthday': typeof BirthdayRoute
+  '/memories': typeof MemoriesRoute
+  '/sebou': typeof SebouRoute
+  '/_authenticated/albums': typeof AuthenticatedAlbumsRoute
+  '/_authenticated/orders': typeof AuthenticatedOrdersRoute
+  '/api/public/album': typeof ApiPublicAlbumRoute
+  '/api/public/media/$bucket/$': typeof ApiPublicMediaBucketSplatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/$slug'
+    | '/auth'
+    | '/birthday'
+    | '/memories'
+    | '/sebou'
+    | '/albums'
+    | '/orders'
+    | '/api/public/album'
+    | '/api/public/media/$bucket/$'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/$slug'
+    | '/auth'
+    | '/birthday'
+    | '/memories'
+    | '/sebou'
+    | '/albums'
+    | '/orders'
+    | '/api/public/album'
+    | '/api/public/media/$bucket/$'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/$slug'
+    | '/auth'
+    | '/birthday'
+    | '/memories'
+    | '/sebou'
+    | '/_authenticated/albums'
+    | '/_authenticated/orders'
+    | '/api/public/album'
+    | '/api/public/media/$bucket/$'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  SlugRoute: typeof SlugRoute
+  AuthRoute: typeof AuthRoute
+  BirthdayRoute: typeof BirthdayRoute
+  MemoriesRoute: typeof MemoriesRoute
+  SebouRoute: typeof SebouRoute
+  ApiPublicAlbumRoute: typeof ApiPublicAlbumRoute
+  ApiPublicMediaBucketSplatRoute: typeof ApiPublicMediaBucketSplatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +176,102 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$slug': {
+      id: '/$slug'
+      path: '/$slug'
+      fullPath: '/$slug'
+      preLoaderRoute: typeof SlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/birthday': {
+      id: '/birthday'
+      path: '/birthday'
+      fullPath: '/birthday'
+      preLoaderRoute: typeof BirthdayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/memories': {
+      id: '/memories'
+      path: '/memories'
+      fullPath: '/memories'
+      preLoaderRoute: typeof MemoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sebou': {
+      id: '/sebou'
+      path: '/sebou'
+      fullPath: '/sebou'
+      preLoaderRoute: typeof SebouRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/albums': {
+      id: '/_authenticated/albums'
+      path: '/albums'
+      fullPath: '/albums'
+      preLoaderRoute: typeof AuthenticatedAlbumsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/orders': {
+      id: '/_authenticated/orders'
+      path: '/orders'
+      fullPath: '/orders'
+      preLoaderRoute: typeof AuthenticatedOrdersRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/public/album': {
+      id: '/api/public/album'
+      path: '/api/public/album'
+      fullPath: '/api/public/album'
+      preLoaderRoute: typeof ApiPublicAlbumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/media/$bucket/$': {
+      id: '/api/public/media/$bucket/$'
+      path: '/api/public/media/$bucket/$'
+      fullPath: '/api/public/media/$bucket/$'
+      preLoaderRoute: typeof ApiPublicMediaBucketSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAlbumsRoute: typeof AuthenticatedAlbumsRoute
+  AuthenticatedOrdersRoute: typeof AuthenticatedOrdersRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAlbumsRoute: AuthenticatedAlbumsRoute,
+  AuthenticatedOrdersRoute: AuthenticatedOrdersRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  SlugRoute: SlugRoute,
+  AuthRoute: AuthRoute,
+  BirthdayRoute: BirthdayRoute,
+  MemoriesRoute: MemoriesRoute,
+  SebouRoute: SebouRoute,
+  ApiPublicAlbumRoute: ApiPublicAlbumRoute,
+  ApiPublicMediaBucketSplatRoute: ApiPublicMediaBucketSplatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
