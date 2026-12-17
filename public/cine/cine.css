@@ -62,7 +62,7 @@ body.open .hn>*:nth-child(4){transition-delay:1.5s}body.open .hn>*:nth-child(5){
 .hn .kk{font:500 .8em var(--ttl);letter-spacing:.3em;color:var(--hero-sub);direction:ltr;text-transform:uppercase}
 html:not([lang=en]) .hn .kk{font:600 1em var(--ar);letter-spacing:0;direction:rtl}
 .hn .nm{font:400 4.1em/1.08 var(--scr);direction:ltr;margin-top:.25em}
-.hn .amp{font:400 2em/1 var(--scr);color:var(--acc);margin:-.05em 0}
+.hn .amp{font:italic 500 2.3em/1 var(--en);color:var(--acc);margin:.02em 0 -.08em}
 .hn .nmar{font:700 1.5em/1.6 var(--ar);margin-top:.3em;color:var(--hero-sub)}
 .hn .dt{font:600 1.25em var(--en);letter-spacing:.16em;direction:ltr;margin-top:.55em}
 .hn .tm{font:500 1em var(--ar);color:var(--hero-sub)}
@@ -98,10 +98,10 @@ html[lang=en] .card .when{font:600 1.15em/1.6 var(--en)}
 .cd small{font-size:.72em;color:var(--mute)}
 .cd i{font:600 1.6em/2 var(--en);color:var(--acc);font-style:normal}
 .tl{margin:1.2em auto 0;max-width:19em;text-align:start;border-inline-start:1px solid var(--line);padding-inline-start:1.2em}
-.tl .tr{position:relative;padding:.55em 0;opacity:0;transform:translateY(10px);transition:opacity .9s,transform .9s}
+.tl .tr{position:relative;display:flex;align-items:baseline;gap:1em;padding:.55em 0;opacity:0;transform:translateY(10px);transition:opacity .9s,transform .9s}
 .tl.on .tr{opacity:1;transform:none}
 .tl .tr::before{content:"";position:absolute;inset-inline-start:calc(-1.2em - 4px);top:1.15em;width:7px;height:7px;border-radius:50%;background:var(--acc)}
-.tl b{display:inline-block;min-width:3.6em;font:600 1.05em var(--en);color:var(--acc);direction:ltr}
+.tl b{flex:none;min-width:3em;font:600 1.05em var(--en);color:var(--acc);unicode-bidi:isolate}
 .vimg{margin:1.2em auto 0;width:100%;aspect-ratio:16/10;border-radius:1.2em;background:center/cover no-repeat;border:1px solid var(--line)}
 .map{margin:1.2em auto 0;width:100%;aspect-ratio:16/11;border-radius:1.2em;overflow:hidden;border:1px solid var(--line);background:var(--card)}
 .map iframe{width:100%;height:100%;border:0}

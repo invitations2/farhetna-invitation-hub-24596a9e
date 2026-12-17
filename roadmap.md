@@ -18,6 +18,6 @@
 - [ ] Owner wants visitors served from GitHub: GitHub Pages cannot run this site's server parts; waits on her choice between publishing on Lovable or an outside host fed from GitHub.
 - [x] Imported again from GitHub into a new project (Dec 16); owner confirmed the backend stays on her own Supabase. The three home images were re-saved in this project.
 - [ ] Owner must connect her Supabase project (lamsa design) to this project in Settings → General → External Supabase; until then uploaded photos/songs do not show through the site, album cleanup fails and the server cannot check sign-in. Re-test those after she connects.
-- [ ] Eight new cinematic wedding templates (same ideas as farahna.net, own artwork and code) built as separate preview pages for the owner's review; not yet in the designer or on the home page.
-- [ ] The eight cinematic templates and the review page (/new-designs.html) are written but were never opened in a browser: check each opening film, the invitation below it, Arabic/English and the reply form, then fix what is off.
+- [x] Eight new cinematic wedding templates (same ideas as farahna.net, own artwork and code) built as separate preview pages for the owner's review; not yet in the designer or on the home page.
+- [x] The eight cinematic templates and the review page were opened in a browser: every opening film plays to the invitation; sections, reply form and Arabic/English checked on one template (shared engine). Music was not listened to.
 - [ ] After the owner approves them: add the eight templates to the designer (studio.html), inv-data.js (so real orders get their link, replies and English names), prices, i18n and the home page.

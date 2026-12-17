@@ -106,6 +106,7 @@ function render(){
   $("tym").textContent=(!en&&D.thanks)||t("tym");$("cn").textContent=hasEn?(gE+" & "+bE):(G+" "+t("and")+" "+B);
   if(!hasEn){$("cn").style.fontFamily="var(--ar)";$("cn").style.direction="rtl";$("cn").style.fontSize="1.7em"}
   if(capI>=0)setCap(capI);
+  if(okS&&!$("ok").hidden)okShow(okS.r,okS.k);
 }
 function tgt(){var x=hm(),d=new Date((D.date||"2027-01-01")+"T00:00:00");d.setHours(x[0],x[1],0,0);return d}
 function tick(){var b=document.querySelectorAll("#cd b");if(!b.length)return;var ms=tgt()-new Date();
@@ -136,12 +137,13 @@ $("minus").onclick=function(){if(cntV>1){cntV--;$("cnt").textContent=cntV}};$("p
 function waLink(r){var wa=String(D.wa||"").replace(/\D/g,"");if(!wa)return"";if(/^0/.test(wa))wa="2"+wa;
   var B=D.bride||D.brideEn,G=D.groom||D.groomEn,m=r.yes?("السلام عليكم 🤍\nأنا "+r.name+"، وبأكد حضوري فرح "+B+" و"+G+" إن شاء الله\nعدد الحضور: "+r.count):("السلام عليكم 🤍\nأنا "+r.name+"، وللأسف مش هقدر أحضر فرح "+B+" و"+G+". ألف مبروك!");
   return"https://wa.me/"+wa+"?text="+encodeURIComponent(m)}
-function okShow(r,sub){$("rbtns").hidden=true;$("rf").hidden=true;$("ok").hidden=false;$("okB").textContent=r.yes?t("okY"):t("okN");$("okP").textContent=sub||t("okP")}
+var okS=null; /* the reply on screen, kept so a language switch can rewrite it */
+function okShow(r,k){okS={r:r,k:k||"okP"};$("rbtns").hidden=true;$("rf").hidden=true;$("ok").hidden=false;$("okB").textContent=r.yes?t("okY"):t("okN");$("okP").textContent=t(okS.k)}
 $("okE").onclick=function(){$("ok").hidden=true;$("rbtns").hidden=false;$("rf").hidden=false};
 try{var prev=JSON.parse(localStorage.getItem(RK)||"null");if(prev&&MODE==="live"){$("rn").value=prev.name;att=prev.yes;cntV=prev.count||1;$("cnt").textContent=cntV;okShow(prev)}}catch(e){}
 $("rf").onsubmit=function(e){e.preventDefault();if(att===null)return;var r={name:$("rn").value.trim(),yes:att,count:att?cntV:0,msg:""};$("err").textContent="";
   if(r.name.length<2){$("err").textContent=t("errName");$("rn").focus();return}
-  if(MODE!=="live"){okShow(r,MODE==="preview"?t("prevNote"):t("demoNote"));return}
+  if(MODE!=="live"){okShow(r,MODE==="preview"?"prevNote":"demoNote");return}
   var btn=$("send");btn.disabled=true;btn.textContent=t("sending");var fin=function(){btn.disabled=false;btn.textContent=t("send")};
   var toWa=function(){var w=waLink(r);if(w){$("err").textContent=t("toWa");setTimeout(function(){location.href=w},800)}else $("err").textContent=t("errNet");fin()};
   if(!D.slug||!SB.url){toWa();return}
