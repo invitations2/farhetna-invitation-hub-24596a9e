@@ -20,6 +20,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .sc{position:absolute;inset:0;opacity:0;overflow:hidden;will-change:opacity,transform,clip-path}
 .sc.on{opacity:1}
 .im{position:absolute;inset:0;background:center/cover no-repeat;will-change:transform}
+.film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease;z-index:1}
+.film.on{opacity:1}
+video.bg{width:100%;height:100%;object-fit:cover}
 .hf{position:absolute;inset:0;background:center/cover no-repeat;will-change:transform;backface-visibility:hidden}
 .hf.l{clip-path:inset(0 50% 0 0);transform-origin:0 50%}
 .hf.r{clip-path:inset(0 0 0 50%);transform-origin:100% 50%}

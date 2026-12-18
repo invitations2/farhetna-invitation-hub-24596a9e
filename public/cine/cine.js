@@ -1,6 +1,8 @@
 /* Roza · cinematic templates: shared engine.
    A template page sets window.CINE = {key, title, music, kind, scenes:[...], fx} and loads this file after ../inv-data.js.
-   It plays a short film of painted scenes (camera moves, scene changes, drifting particles), then shows the invitation. */
+   It plays a short film of painted scenes (camera moves, scene changes, drifting particles), then shows the invitation.
+   A template with real footage adds film:{src,poster,caps:[{at:seconds,ar,en}]} (played instead of the scene moves; scenes[0] stays as the cover)
+   and hero:{src,poster} (a muted loop behind the names). */
 (function(){
 "use strict";
 var C=window.CINE||{},SB=C.sb||{};
@@ -31,16 +33,18 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return
 var ORN='<svg class="orn rv" viewBox="0 0 200 20" fill="none" stroke="currentColor" stroke-width="1"><path d="M10 10h66M124 10h66"/><path d="M100 2c-4 4-10 4-14 8 4 4 10 4 14 8 4-4 10-4 14-8-4-4-10-4-14-8z" fill="currentColor" fill-opacity=".2"/><circle cx="80" cy="10" r="1.6" fill="currentColor"/><circle cx="120" cy="10" r="1.6" fill="currentColor"/></svg>';
 
 /* ---------- page skeleton ---------- */
-var S=C.scenes||[],last=S[S.length-1]||{};
+var S=C.scenes||[],last=S[S.length-1]||{},F=C.film||null,HV=C.hero||null;if(HV&&HV.poster)last={img:HV.poster};
 document.body.classList.add("locked");
 document.body.insertAdjacentHTML("afterbegin",
 '<div id="cv"><div class="back" id="cvBack"></div><div class="stage" id="stage">'+
 S.map(function(s,i){return'<div class="sc'+(i?"":" on")+'" id="sc'+i+'"><div class="im" id="im'+i+'"'+(s.tr==="doors"?"":' style="background-image:url('+s.img+')"')+'>'+
   (s.tr==="doors"?'<div class="hf l" style="background-image:url('+s.img+')"></div><div class="hf r" style="background-image:url('+s.img+')"></div>':"")+'</div></div>'}).join("")+
+(F?'<video class="film" id="film" muted playsinline preload="auto"'+(F.poster?' poster="'+F.poster+'"':'')+' src="'+F.src+'"></video>':'')+
 '<div class="vig"></div><div class="flash" id="flash"></div><canvas id="fx"></canvas><div class="bar t"></div><div class="bar b"></div><div class="cap" id="cap"></div>'+
 '<div class="cover"><div class="k" id="cvK"></div><div class="tt">'+esc(C.title||"")+'</div><div class="nm" id="cvN"></div><div class="ln"></div><div class="dt" id="cvD"></div>'+
 '<button class="go" id="go" type="button"></button></div><button id="skip" type="button"></button></div></div>'+
 '<main><div class="wrap"><header class="hero" id="hero"><div class="bg" style="background-image:url('+(last.img||"")+')"></div>'+
+(HV?'<video class="bg" id="heroV" muted loop playsinline preload="none"'+(HV.poster?' poster="'+HV.poster+'"':'')+' src="'+HV.src+'"></video>':'')+
 '<div class="hn"><div class="kk" id="hK"></div><div class="nm" id="hG"></div><div class="amp">&amp;</div><div class="nm" id="hB"></div><div class="nmar" id="hAr"></div><div class="dt" id="hDate"></div><div class="tm" id="hTime"></div></div>'+
 '<div class="cue"><span id="cueT"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 9 6 6 6-6"/></svg></div></header>'+
 '<section class="sec">'+ORN+'<div class="card rv"><div class="bism" id="bism"></div><div class="sub" id="msg"></div><div class="cn" id="fG"></div><div class="and" id="fAnd"></div><div class="cn" id="fB"></div>'+
@@ -176,7 +180,7 @@ addEventListener("resize",function(){if(fxOn)size()});
 var RM=matchMedia("(prefers-reduced-motion:reduce)").matches,run=0,started=false;
 function wait(ms,id){return new Promise(function(res,rej){setTimeout(function(){id===run?res():rej(new Error("stop"))},ms)})}
 function tf(a){a=a||[1,0,0];return"scale("+a[0]+") translate("+(a[1]||0)+"%,"+(a[2]||0)+"%)"}
-function setCap(i){capI=i;var c=S[i]&&S[i].cap,el=$("cap");if(!c){el.classList.remove("on");return}el.textContent=c[lang]||c.ar||"";el.classList.add("on")}
+function setCap(i){capI=i;var c=F?(F.caps||[])[i]:(S[i]&&S[i].cap),el=$("cap");if(!c){el.classList.remove("on");return}el.textContent=c[lang]||c.ar||"";el.classList.add("on")}
 function cam(i,ms){var s=S[i],el=$("im"+i);el.style.transformOrigin=s.origin||"50% 50%";
   return el.animate([{transform:tf(s.from)},{transform:tf(s.to)}],{duration:ms,fill:"forwards",easing:"cubic-bezier(.33,.1,.3,1)"})}
 function change(i,id){ /* from scene i to scene i+1, in the way scene i asks for */
@@ -195,11 +199,19 @@ function change(i,id){ /* from scene i to scene i+1, in the way scene i asks for
     setTimeout(function(){if(id===run){b.classList.add("on");b.style.zIndex=2}},720);ms=1600}
   else{b.style.zIndex=2;b.classList.add("on");b.animate([{opacity:0},{opacity:1}],{duration:1500,fill:"both",easing:"ease-in-out"})}
   return wait(ms,id).then(function(){a.classList.remove("on");a.style.zIndex="";b.style.zIndex=""})}
-function finish(){run++;$("cv").classList.add("out");document.body.classList.remove("locked");document.body.classList.add("open");
+function heroPlay(){var h=$("heroV");if(h&&!RM){var pr=h.play();if(pr&&pr.catch)pr.catch(function(){})}}
+function finish(){run++;var fv=$("film");if(fv)fv.pause();heroPlay();$("cv").classList.add("out");document.body.classList.remove("locked");document.body.classList.add("open");
   setTimeout(function(){$("cv").hidden=true;var h=$("hero");if(fxOn){h.appendChild(cvs);cvs.style.zIndex=1;size()}},1500)}
 function play(){if(started)return;started=true;var id=++run;if(D.music!=="none")setMu(true);
   if(RM){finish();return}
   $("cv").classList.add("play");fxStart();
+  if(F){var v=$("film"),caps=F.caps||[],done=false,end=function(){if(done||id!==run)return;done=true;$("cap").classList.remove("on");setTimeout(function(){if(id===run)finish()},350)};
+    v.classList.add("on");v.currentTime=0;
+    v.ontimeupdate=function(){var k=-1;for(var j=0;j<caps.length;j++)if(v.currentTime>=caps[j].at)k=j;if(k!==capI){if(k<0)$("cap").classList.remove("on");else setCap(k)}
+      if(v.duration&&v.currentTime>v.duration-.6)$("cap").classList.remove("on")};
+    v.onended=end;v.onerror=end;var pv=v.play();if(pv&&pv.catch)pv.catch(end);
+    setTimeout(function(){if(id===run&&v.currentTime<.2)end()},6000); /* footage that never starts must not trap the guest */
+    return}
   (function step(i){cam(i,(S[i].hold||3600)+1700);
     return wait(500,id).then(function(){setCap(i);return wait(S[i].hold||3600,id)}).then(function(){$("cap").classList.remove("on");
       if(i<S.length-1)return wait(350,id).then(function(){return change(i,id)}).then(function(){return step(i+1)})})})(0)
@@ -208,5 +220,5 @@ $("go").addEventListener("click",play);$("skip").addEventListener("click",finish
 $("again").addEventListener("click",function(){location.href=location.pathname+location.hash;if(!/[?&]open=1/.test(location.search))location.reload()});
 render();
 S.slice(1).forEach(function(s){var i=new Image();i.src=s.img}); /* warm the next scenes while the cover shows */
-if(/[?&]open=1/.test(location.search)){started=true;$("cv").hidden=true;document.body.classList.remove("locked");document.body.classList.add("open")}
+if(/[?&]open=1/.test(location.search)){started=true;$("cv").hidden=true;document.body.classList.remove("locked");document.body.classList.add("open");heroPlay()}
 })();
