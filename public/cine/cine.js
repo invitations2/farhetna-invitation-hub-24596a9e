@@ -44,7 +44,7 @@ S.map(function(s,i){return'<div class="sc'+(i?"":" on")+'" id="sc'+i+'"><div cla
 '<div class="cover"><div class="k" id="cvK"></div><div class="tt">'+esc(C.title||"")+'</div><div class="nm" id="cvN"></div><div class="ln"></div><div class="dt" id="cvD"></div>'+
 '<button class="go" id="go" type="button"></button></div><button id="skip" type="button"></button></div></div>'+
 '<main><div class="wrap"><header class="hero" id="hero"><div class="bg" style="background-image:url('+(last.img||"")+')"></div>'+
-(HV?'<video class="bg" id="heroV" muted loop playsinline preload="none"'+(HV.poster?' poster="'+HV.poster+'"':'')+' src="'+HV.src+'"></video>':'')+
+(HV&&HV.src?'<video class="bg" id="heroV" muted loop playsinline preload="none"'+(HV.poster?' poster="'+HV.poster+'"':'')+' src="'+HV.src+'"></video>':'')+
 '<div class="hn"><div class="kk" id="hK"></div><div class="nm" id="hG"></div><div class="amp">&amp;</div><div class="nm" id="hB"></div><div class="nmar" id="hAr"></div><div class="dt" id="hDate"></div><div class="tm" id="hTime"></div></div>'+
 '<div class="cue"><span id="cueT"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 9 6 6 6-6"/></svg></div></header>'+
 '<section class="sec">'+ORN+'<div class="card rv"><div class="bism" id="bism"></div><div class="sub" id="msg"></div><div class="cn" id="fG"></div><div class="and" id="fAnd"></div><div class="cn" id="fB"></div>'+
