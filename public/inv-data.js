@@ -108,7 +108,7 @@ window.farhetnaData=function(key){
       venue:o.venue||"",venueEn:o.venueEn||"",addr:o.addr||"",map:o.map||"",wa:base.wa,intro:o.intro||"",program:prog,
       dress:(o.dress||[]).filter(function(c){return/^#[0-9a-f]{3,8}$/i.test(c)}),dressNote:o.dressNote||"",dressEn:o.dressEn||"",
       closing:o.closing||"",notes:o.notes||"",album:album.slice(0,8),bism:o.bism!=="off",music:mu||null,slug:String(o._slug||"").toLowerCase()};}
-  if(key==="pgt"){
+  if(key==="pgt"||/^(rar|cpd|mft|prp|gmj|bgp|sch|swt)$/.test(key)){ /* the cinematic templates (public/cine) read the same fields as Palace Gate */
     var vp=(o.photos&&(o.photos.venue||o.photos.hero))||"";
     return{groom:o.groom||"",bride:o.bride||"",groomEn:o.groomEn||"",brideEn:o.brideEn||"",mono:o.mono||"",date:o.date||"",time:base.time,
       venue:o.venue||"",venueEn:o.venueEn||"",addr:o.addr||"",addrEn:o.addrEn||"",map:o.map||"",intro:o.intro||"",kind:o.kind||"",

@@ -2414,7 +2414,7 @@ const CFG={
   whatsapp:"201060692738",
   price:"١٠٠ جنيه",
   pricePremium:"١٥٠ جنيه",
-  premium:["yqt","pgt","snd","swp","enp","rvl","olg","ivy","swn","olv","gld","lav","brd","bbl","ilr","pls","bhy","uws","bgd","sgp","sgm","ilt","tsn","azl","gdc","sga","bsw"],
+  premium:["rar","cpd","yqt","pgt","snd","swp","enp","rvl","olg","ivy","swn","olv","gld","lav","brd","bbl","ilr","pls","bhy","uws","bgd","sgp","sgm","ilt","tsn","azl","gdc","sga","bsw"],
   instapay:"01095777342",
   site:location.origin+"/",
   pixel:"" // رقم Meta Pixel (فيسبوك/إنستجرام) لما يبقى عندك
@@ -2526,6 +2526,8 @@ const SIG={bbl:{dir:"burgundy-bloom",name:"Burgundy Bloom",th:"home-t-bloom.webp
   uws:{dir:"unwritten-story",name:"The Unwritten Story",th:"home-t-unwritten.webp"},bgd:{dir:"blushing-garden",name:"Blushing Garden",th:"home-t-blush.webp"},
   yqt:{dir:"yaqout",name:"Ruby Velvet",th:"yaqout/thumb.webp"},
   enp:{dir:"enchanted-palace",name:"Enchanted Palace",th:"enchanted-palace/thumb.webp"},
+  rar:{dir:"rose-arrival",name:"Rose Arrival",th:"rose-arrival/thumb.webp"},
+  cpd:{dir:"cupid-balcony",name:"Cupid's Balcony",th:"cupid-balcony/thumb.webp"},
   pgt:{dir:"palace-gate",name:"Palace Gate",th:"palace-gate/thumb.webp"},
   snd:{dir:"sunset-doors",name:"Sunset Doors",th:"sunset-doors/thumb.webp"},
   swp:{dir:"swan-palace",name:"Swan Palace",th:"swan-palace/thumb.webp"},
@@ -2553,6 +2555,8 @@ const SIG_PALS={enp:[P("#f3e3d2","#5b1424","#3f0d18","#8a2c3f","#f6ead9","#3a1a2
   bhy:[P("#e7eef5","#a9c2da","#7f9bb8","#cfdcea","#f8fbfe","#2f4258","#c9a463","#7a8798"),P("#e9eee3","#a9b996","#7f9172","#cfd9c4","#fafcf7","#3d4a34","#c9a463","#7d8a72"),P("#f6e7e6","#e3b9b6","#c99592","#f0d4d2","#fffafa","#5a3a38","#c9a463","#9a7a78"),P("#f3ead9","#efe4d0","#d9c9ad","#f7f0e2","#fffaf2","#5a4a35","#c9a463","#8a7a62")],
   uws:[P("#050403","#0b0805","#000","#2a1d0c","#f7dca4","#f7dca4","#f3c46e","#a08a63")],
   bgd:[P("#eef1ea","#7d9a7a","#5d7a5a","#c9d8c5","#fbf7f3","#3d4a3a","#e3b0ae","#7d8a7e")],
+  rar:[P("#fbf1ea","#b9647a","#7a3f4c","#f1c9cf","#fffaf6","#6b4046","#b8894d","#9a7a76")],
+  cpd:[P("#fdeef0","#c06d86","#8a3f58","#f5c6d0","#fff9fa","#7a4352","#c0914f","#a07c86")],
   pgt:[P("#f3e6d3","#c9a463","#8a6630","#e9d6b8","#fbf5ec","#6a4e2a","#c9a463","#8e7656")],
   snd:[P("#f3e6d6","#a07d45","#7d5b2c","#e9d6b8","#fbf5ec","#5e4a33","#a07d45","#8f7a62")],
   swp:[P("#f3e2d3","#b47a7c","#9c6466","#e8c4b8","#fbf3ea","#6e5548","#b47a7c","#9a8173")],
@@ -2634,10 +2638,10 @@ function thumb(k){
   }[k];
   return `<svg class="thumb" viewBox="0 0 160 110" preserveAspectRatio="xMidYMid slice">${art}</svg>`;
 }
-["yqt","pgt","snd","swp","enp","rvl","olg","bsw","sga","gdc","azl","tsn","ilt","sgm","sgp","bbl","ilr","pls","bhy","uws","bgd"].concat(Object.keys(TPL).filter(k=>!SIG[k]&&!HIDDEN_TPL.includes(k)),KID_TPL).forEach(k=>{
+["rar","cpd","yqt","pgt","snd","swp","enp","rvl","olg","bsw","sga","gdc","azl","tsn","ilt","sgm","sgp","bbl","ilr","pls","bhy","uws","bgd"].concat(Object.keys(TPL).filter(k=>!SIG[k]&&!HIDDEN_TPL.includes(k)),KID_TPL).forEach(k=>{
   const b=document.createElement("button");b.className="tpl"+(isKid(k)?" bdt":"");b.dataset.k=k;if(isBd(k))b.dataset.g="bd";if(isSb(k))b.dataset.g="sb";if(isRb(k))b.dataset.g="rb";
   b.innerHTML=thumb(k)+`<b>${TPL[k].name}</b>`+(CFG.premium.includes(k)?`<span class="prem">فاخر ✦</span>`:"");
-  b.onclick=()=>{const was=!!SIG[state.tpl];state.tpl=k;if(k==="swp"&&$("kind").value==="حفل زفاف")$("kind").value="حفل خطوبة";state.pal=0;if(SIG[k]&&!was)state.music="design";if(!SIG[k]&&state.music==="design")state.music="box";drawBuilder();save();};
+  b.onclick=()=>{const was=!!SIG[state.tpl];state.tpl=k;if((k==="swp"||k==="cpd")&&$("kind").value==="حفل زفاف")$("kind").value="حفل خطوبة";state.pal=0;if(SIG[k]&&!was)state.music="design";if(!SIG[k]&&state.music==="design")state.music="box";drawBuilder();save();};
   $("tpls").appendChild(b);
 });
 TRACKS.forEach(t=>{
@@ -3831,7 +3835,7 @@ setInterval(()=>{if(!B.hidden&&isEd())sync();},1500);
 sync();})();
 /* simpler studio: relevant fields, collapsed design grid, short music list, done-for-you link */
 (function(){
-  const POEM=["royal"],CLOSE=["royal","bab","fyk","sga","bsw","pgt","snd","sgp","rvl"];
+  const POEM=["royal"],CLOSE=["royal","bab","fyk","sga","bsw","pgt","snd","sgp","rvl","rar","cpd"];
   let draft=false;try{draft=!!localStorage.getItem("da3wati2")}catch(e){}
   let gridOpen=!(draft||/[#&]t=/.test(location.hash)),trkAll=false;
   const tg=$("tplToggle"),grid=$("tpls"),tm=$("trkMore"),tr=$("tracks");

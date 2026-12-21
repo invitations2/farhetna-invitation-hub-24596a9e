@@ -10,10 +10,12 @@ var D={groom:"يوسف",bride:"ليان",groomEn:"Yousef",brideEn:"Layan",date:"
   addr:"القاهرة الجديدة",addrEn:"New Cairo",map:"",intro:"",closing:"",thanks:"",dress:C.dress||[],dressNote:"",dressEn:"",program:null,rsvpBy:"",venuePhoto:"",wa:"",music:"",lang:"ar"};
 var L=window.farhetnaData&&window.farhetnaData(C.key);
 if(L){D=Object.assign({},D,{groomEn:"",brideEn:"",venueEn:"",addrEn:"",dress:[],program:[]},L);D.lang=(L.groom||L.bride)?"ar":"en"}
+var KK=(L&&L.kind)?(/خطوب/.test(L.kind)?"engagement":/كتب|قران/.test(L.kind)?"katb":/حن/.test(L.kind)?"henna":"wedding"):(C.kind||"wedding");
 var MODE=window.farhetnaMode||null,$=function(i){return document.getElementById(i)};
 var lang=(function(){var q=location.search.match(/[?&]lang=(ar|en)/);return q?q[1]:(D.lang==="en"?"en":"ar")})();
 var AD="٠١٢٣٤٥٦٧٨٩";
-var KIND={wedding:{ar:"دعوة زفاف",en:"Wedding Invitation"},engagement:{ar:"دعوة خطوبة",en:"Engagement Invitation"},katb:{ar:"دعوة كتب كتاب",en:"Katb Kitab Invitation"}};
+/* a real order says which occasion it is; the template's own kind is only its demo default */
+var KIND={henna:{ar:"دعوة حنة",en:"Henna Night Invitation"},wedding:{ar:"دعوة زفاف",en:"Wedding Invitation"},engagement:{ar:"دعوة خطوبة",en:"Engagement Invitation"},katb:{ar:"دعوة كتب كتاب",en:"Katb Kitab Invitation"}};
 var T={ar:{open:"افتحي الدعوة",skip:"تخطي",demo:"تجربة",scroll:"اسحبي لتحت",at:"الساعة ",pm:"مساءً",am:"صباحًا",cdT:"العد التنازلي ليومنا",u:["يوم","ساعة","دقيقة","ثانية"],today:"النهارده يومنا 🤍 مستنيينكم",
   hProg:"برنامج الحفل",hVen:"مكان الحفل",hDress:"الدريس كود",hCols:"الألوان المقترحة",rT:"يرجى تأكيد الحضور",before:"قبل يوم",bY:"سأكون حاضرًا",bN:"لن أتمكن من الحضور",
   name:"الاسم بالكامل",guests:"عدد الحضور",send:"إرسال الرد",sending:"بنبعت ردك…",errName:"اكتب اسمك من فضلك",errNet:"معرفناش نسجّل الرد. اتأكد من النت وجرب تاني.",
@@ -73,9 +75,9 @@ var mapHref="",capI=-1;
 function render(){
   var en=lang==="en";document.documentElement.lang=lang;document.documentElement.dir=en?"ltr":"rtl";
   var G=en?(D.groomEn||D.groom):(D.groom||D.groomEn),B=en?(D.brideEn||D.bride):(D.bride||D.brideEn);
-  var hasEn=!!(D.groomEn&&D.brideEn),gE=D.groomEn||G,bE=D.brideEn||B,kind=(KIND[C.kind]||KIND.wedding)[lang];
+  var hasEn=!!(D.groomEn&&D.brideEn),gE=D.groomEn||G,bE=D.brideEn||B,kind=(KIND[KK]||KIND.wedding)[lang];
   $("lg").textContent=en?"ع":"EN";$("go").textContent=t("open");$("skip").textContent=t("skip");$("demoFlag").textContent=t("demo");$("demoFlag").hidden=!!MODE;$("cueT").textContent=t("scroll");
-  $("cvK").textContent=(KIND[C.kind]||KIND.wedding).en;
+  $("cvK").textContent=(KIND[KK]||KIND.wedding).en;
   var cn=$("cvN");cn.textContent=hasEn?(gE+" & "+bE):(G+" "+t("and")+" "+B);cn.classList.toggle("ar",!hasEn&&!en);
   var d=new Date((D.date||"2027-01-01")+"T12:00:00"),p=function(x){return(x<10?"0":"")+x},ds=p(d.getDate())+" . "+p(d.getMonth()+1)+" . "+d.getFullYear();
   $("cvD").textContent=ds;$("hK").textContent=kind;
@@ -139,7 +141,7 @@ document.querySelectorAll(".rb").forEach(function(b){b.onclick=function(){att=b.
   document.querySelectorAll(".rb").forEach(function(x){x.classList.toggle("on",x===b)});$("rf").hidden=false;$("cntBox").style.display=att?"":"none";$("rn").focus()}});
 $("minus").onclick=function(){if(cntV>1){cntV--;$("cnt").textContent=cntV}};$("plus").onclick=function(){if(cntV<10){cntV++;$("cnt").textContent=cntV}};
 function waLink(r){var wa=String(D.wa||"").replace(/\D/g,"");if(!wa)return"";if(/^0/.test(wa))wa="2"+wa;
-  var B=D.bride||D.brideEn,G=D.groom||D.groomEn,m=r.yes?("السلام عليكم 🤍\nأنا "+r.name+"، وبأكد حضوري فرح "+B+" و"+G+" إن شاء الله\nعدد الحضور: "+r.count):("السلام عليكم 🤍\nأنا "+r.name+"، وللأسف مش هقدر أحضر فرح "+B+" و"+G+". ألف مبروك!");
+  var B=D.bride||D.brideEn,G=D.groom||D.groomEn,EV={engagement:"خطوبة",katb:"كتب كتاب",henna:"حنة"}[KK]||"فرح",m=r.yes?("السلام عليكم 🤍\nأنا "+r.name+"، وبأكد حضوري "+EV+" "+B+" و"+G+" إن شاء الله\nعدد الحضور: "+r.count):("السلام عليكم 🤍\nأنا "+r.name+"، وللأسف مش هقدر أحضر "+EV+" "+B+" و"+G+". ألف مبروك!");
   return"https://wa.me/"+wa+"?text="+encodeURIComponent(m)}
 var okS=null; /* the reply on screen, kept so a language switch can rewrite it */
 function okShow(r,k){okS={r:r,k:k||"okP"};$("rbtns").hidden=true;$("rf").hidden=true;$("ok").hidden=false;$("okB").textContent=r.yes?t("okY"):t("okN");$("okP").textContent=t(okS.k)}
