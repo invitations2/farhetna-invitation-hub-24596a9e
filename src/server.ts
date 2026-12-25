@@ -55,7 +55,7 @@ const SHORT_LINK = /^\/([a-z0-9][a-z0-9-]{1,38}[a-z0-9])$/;
 const RESERVED_PATHS = new Set([
   "auth", "albums", "orders", "api", "studio", "public", "assets", "m", "cine",
   "birthday", "sebou", "memories", "magazine", "robots", "manifest", "site-assets",
-  "new-designs.html",
+  "new-designs.html", "guests",
 ]);
 
 function shortInviteRedirect(request: Request): Response | null {
