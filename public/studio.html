@@ -3988,7 +3988,7 @@ const aTxt=acc("txt","كلمة الدعوة","مكتوبة حسب المناسب
 const mus=$("tracks").closest("section");const aMus=acc("mus","المزيكا","مزيكا التصميم أو أغنيتك انتي","auto");[...mus.children].filter(c=>c.tagName!=="H2").forEach(c=>IN(aMus).appendChild(c));
 const aDress=acc("dress","الدريس كود","ألوان اللبس اللي تحبيها لضيوفك","rec");put(IN(aDress),B.querySelector('#dressPick').previousElementSibling,$("dressPick"),"dressNote",$("azlExtra"),"dressEn");
 const aProg=acc("prog","برنامج الفرح","المواعيد والفقرات بالترتيب","op");put(IN(aProg),"program",$("iltExtra"));
-const aRsvp=acc("rsvp","تأكيد الحضور","الردود بتوصلك على واتساب","rec");put(IN(aRsvp),"wa",$("h_rsvp").closest("label"),$("h_extra").closest("label"));
+const aRsvp=acc("rsvp","تأكيد الحضور","الردود بتوصلك على واتساب أو في صفحة الحضور بالكود","rec");put(IN(aRsvp),"rmode",$("rmode").nextElementSibling,"wa",$("h_rsvp").closest("label"),$("h_extra").closest("label"));
 const bab=$("babBox");const aPh=acc("ph","صوركم وقصتكم","صوركم بتظهر جوه الدعوة","op");[...bab.children].filter(c=>c.tagName!=="H2"&&!/Extra$/.test(c.id)).forEach(c=>IN(aPh).appendChild(c));
 const aGift=acc("gift","الهدايا","ملاحظة أو إنستاباي للهدايا","op");put(IN(aGift),"gift",$("tsnExtra"));
 const aSet=acc("set","ملاحظات وإعدادات العرض","ملاحظات للضيوف، العد التنازلي، الخريطة","op");put(IN(aSet),"notes",$("h_cd").closest("label"),$("h_map").closest("label"));
