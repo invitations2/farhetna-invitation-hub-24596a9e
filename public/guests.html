@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>صفحة الحضور · ردود المدعوين</title>
+<style>
+  :root{--bg:#faf6ef;--card:#fffdf9;--ink:#332a25;--mut:#8b7d72;--line:#eadfd0;--acc:#6b1f2a;--gold:#c2a468;--ok:#2f6b46;--no:#9b4c4c}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif}
+  body{min-height:100vh;padding:22px 14px calc(40px + env(safe-area-inset-bottom))}
+  .wrap{max-width:720px;margin:0 auto}
+  h1{font-size:1.35rem;margin:0 0 4px;font-weight:800;color:var(--acc)}
+  .sub{color:var(--mut);font-size:.9rem;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 6px 22px rgba(120,90,60,.07);margin-bottom:14px}
+  form.ask{display:flex;gap:8px;flex-wrap:wrap}
+  form.ask input{flex:1;min-width:180px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font:inherit;letter-spacing:.5px;text-align:center;color:var(--ink)}
+  form.ask input:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .btn{border:0;border-radius:12px;background:var(--acc);color:#fff;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer}
+  .btn:disabled{opacity:.6;cursor:default}
+  .btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+  .msg{margin-top:10px;font-size:.88rem;color:var(--mut);min-height:1.2em}
+  .msg.err{color:#b23838}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+  .grid .b{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 6px}
+  .grid .b b{display:block;font-size:1.35rem;color:var(--acc);line-height:1.3}
+  .grid .b span{font-size:.74rem;color:var(--mut)}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .tabs{display:flex;gap:5px;background:#f1e8db;padding:4px;border-radius:999px}
+  .tabs button{border:0;background:transparent;color:var(--mut);border-radius:999px;padding:7px 14px;font:inherit;font-size:.84rem;cursor:pointer}
+  .tabs button[aria-pressed="true"]{background:#fff;color:var(--acc);box-shadow:0 1px 4px rgba(0,0,0,.08);font-weight:700}
+  input.q{border:1px solid var(--line);border-radius:999px;padding:9px 14px;font:inherit;font-size:.86rem;background:#fff;min-width:180px;flex:1}
+  ul.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  li.it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  li.it.no{background:#fbf5f3}
+  .hd{display:flex;align-items:center;gap:10px}
+  .av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#6b1f2a,#b98a48);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.95rem;flex:none}
+  .nm{font-weight:700;flex:1;word-break:break-word}
+  .bd{font-size:.72rem;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .bd.y{background:#e6f2ea;color:var(--ok)}
+  .bd.n{background:#f7e7e7;color:var(--no)}
+  .g{margin:6px 0 0;font-size:.82rem;color:#4f6b57;font-weight:700}
+  .nt{margin:6px 0 0;font-size:.86rem;color:var(--ink);line-height:1.6;word-break:break-word;white-space:pre-wrap}
+  .dt{margin-top:6px;font-size:.72rem;color:var(--mut)}
+  .empty{text-align:center;color:var(--mut);padding:26px 8px;font-size:.9rem}
+  .hide{display:none!important}
+  .foot{text-align:center;color:var(--mut);font-size:.75rem;margin-top:16px}
+  @media(max-width:420px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>💌 صفحة الحضور</h1>
+  <p class="sub">أدخلي كود الدعوة الخاص بيكي عشان تشوفي عدد الحضور وأسماء المدعوين.</p>
+
+  <div class="card" id="askBox">
+    <form class="ask" id="askForm" autocomplete="off">
+      <input id="codeIn" name="code" placeholder="اكتبي الكود هنا" aria-label="كود الدعوة" maxlength="40">
+      <button class="btn" id="goBtn" type="submit">عرض الردود</button>
+    </form>
+    <div class="msg" id="askMsg" role="status" aria-live="polite"></div>
+  </div>
+
+  <div id="resBox" class="hide">
+    <div class="card">
+      <div class="grid">
+        <div class="b"><b id="stPpl">٠</b><span>إجمالي الحضور</span></div>
+        <div class="b"><b id="stYes">٠</b><span>ردود مؤكدة</span></div>
+        <div class="b"><b id="stNo">٠</b><span>اعتذارات</span></div>
+        <div class="b"><b id="stAll">٠</b><span>كل الردود</span></div>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="tabs" role="group" aria-label="فلترة الردود">
+        <button type="button" data-f="all" aria-pressed="true">الكل</button>
+        <button type="button" data-f="y" aria-pressed="false">هيحضروا</button>
+        <button type="button" data-f="n" aria-pressed="false">معتذرين</button>
+      </div>
+      <input class="q" id="q" type="search" placeholder="دوّري باسم الضيف" aria-label="بحث بالاسم">
+      <button class="btn ghost" id="refreshBtn" type="button">تحديث</button>
+    </div>
+    <ul class="list" id="list"></ul>
+    <p class="msg" id="resMsg" role="status" aria-live="polite"></p>
+    <button class="btn ghost" id="changeBtn" type="button" style="margin-top:6px">تغيير الكود</button>
+  </div>
+
+  <p class="foot">الردود بتتسجل تلقائي لما الضيوف يبعتوا ردهم من لينك الدعوة.</p>
+</div>
+<script>
+(function(){
+  "use strict";
+  /* نفس مشروع Supabase اللي في الاستوديو (مفتاح عام للقراءة فقط عبر دالة آمنة بالكود) */
+  var SB={url:"https://omstbitkttkcwnaaotgc.supabase.co",key:"sb_publishable_TcePzXV7JKvbiFSvv4zQnw_F0DFKvAG"};
+  var AD="٠١٢٣٤٥٦٧٨٩";
+  function ar(n){return String(n).replace(/\d/g,function(d){return AD[d]})}
+  function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function $(id){return document.getElementById(id)}
+  function dt(s){try{var d=new Date(s);if(isNaN(d))return"";return d.toLocaleDateString("ar-EG",{day:"numeric",month:"long"})+"، "+d.toLocaleTimeString("ar-EG",{hour:"numeric",minute:"2-digit"})}catch(e){return""}}
+
+  var code=(function(){
+    var h=(location.hash||"")+(location.search||"");
+    var m=h.match(/[#?&]c=([^&]+)/);
+    return m?decodeURIComponent(m[1]).trim():"";
+  })();
+  var rows=[],filter="all",query="",loader=null;
+
+  function rpc(codeV){
+    return fetch(SB.url+"/rest/v1/rpc/rsvps_by_code",{
+      method:"POST",
+      headers:{"Content-Type":"application/json",apikey:SB.key,Authorization:"Bearer "+SB.key},
+      body:JSON.stringify({p_code:codeV})
+    }).then(function(r){
+      if(r.status===404||r.status===400)return {error:true};
+      if(!r.ok)throw new Error("net");
+      return r.json();
+    });
+  }
+
+  function load(codeV){
+    var btn=$("goBtn");btn.disabled=true;$("askMsg").textContent="بنجهّز الردود…";$("askMsg").className="msg";
+    $("resMsg").textContent="";
+    rpc(codeV).then(function(d){
+      btn.disabled=false;
+      if(d&&!Array.isArray(d)&&(d.error===true||d.code)){
+        $("askMsg").textContent="الكود غلط أو مش موجود، راجعي الكود وجربي تاني.";
+        $("askMsg").className="msg err";return;
+      }
+      if(!Array.isArray(d)){d=[]}
+      code=codeV;rows=d;
+      try{localStorage.setItem("farhetna_guests_code",codeV)}catch(e){}
+      $("askBox").classList.add("hide");$("resBox").classList.remove("hide");
+      paint();
+      if(!rows.length){$("resMsg").textContent="لسه محدش بعت رد على الدعوة دي."}
+    }).catch(function(){
+      btn.disabled=false;
+      $("askMsg").textContent="في مشكلة في الاتصال، جربي تاني بعد شوية.";
+      $("askMsg").className="msg err";
+    });
+  }
+
+  function paint(){
+    var yes=rows.filter(function(x){return x&&x.attending});
+    var no=rows.length-yes.length;
+    var ppl=yes.reduce(function(a,x){return a+(parseInt(x.guests,10)||1)},0);
+    $("stPpl").textContent=ar(ppl);$("stYes").textContent=ar(yes.length);
+    $("stNo").textContent=ar(no);$("stAll").textContent=ar(rows.length);
+    var q=query.toLowerCase();
+    var vis=rows.filter(function(x){
+      if(filter==="y"&&!x.attending)return false;
+      if(filter==="n"&&x.attending)return false;
+      if(q&&String(x.name||"").toLowerCase().indexOf(q)<0)return false;
+      return true;
+    });
+    var ul=$("list");
+    if(!vis.length){ul.innerHTML='<li class="empty">'+(rows.length?"مفيش ردود مطابقة":'لسه محدش بعت رد')+'</li>';return}
+    ul.innerHTML=vis.map(function(x){
+      var n=String(x.name||"ضيف").trim();
+      var g=parseInt(x.guests,10)||0;
+      var gTxt=x.attending?('<div class="g">عدد الحضور: '+(g?ar(g):"فرد واحد")+'</div>'):"";
+      return '<li class="it '+(x.attending?"":"no")+'"><div class="hd"><span class="av">'+esc(n.charAt(0))+'</span><span class="nm">'+esc(n)+'</span>'+
+        '<span class="bd '+(x.attending?"y":"n")+'">'+(x.attending?"هيحضر":"معتذر")+'</span></div>'+gTxt+
+        (x.note?'<div class="nt">'+esc(x.note)+'</div>':"")+(x.created_at?'<div class="dt">'+esc(dt(x.created_at))+'</div>':"")+'</li>';
+    }).join("");
+  }
+
+  $("askForm").onsubmit=function(e){
+    e.preventDefault();
+    var v=$("codeIn").value.trim();
+    if(!v){$("askMsg").textContent="اكتبي الكود الأول.";$("askMsg").className="msg err";$("codeIn").focus();return}
+    load(v);
+  };
+  $("refreshBtn").onclick=function(){if(code){$("resMsg").textContent="بنجدد الردود…";load2(code)}else{$("askBox").classList.remove("hide");$("resBox").classList.add("hide")}};
+  function load2(codeV){
+    rpc(codeV).then(function(d){
+      if(Array.isArray(d)){rows=d;paint();$("resMsg").textContent="تم التحديث ✓"}
+      else{$("resMsg").textContent="في مشكلة في التحديث، جربي تاني."}
+    }).catch(function(){$("resMsg").textContent="في مشكلة في الاتصال، جربي تاني."});
+  }
+  $("changeBtn").onclick=function(){
+    $("resBox").classList.add("hide");$("askBox").classList.remove("hide");
+    $("askMsg").textContent="";$("askMsg").className="msg";$("codeIn").value="";$("codeIn").focus();
+    try{history.replaceState(null,"",location.pathname)}catch(e){}
+  };
+  document.querySelectorAll(".tabs button").forEach(function(b){
+    b.onclick=function(){
+      filter=b.dataset.f;
+      document.querySelectorAll(".tabs button").forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});
+      paint();
+    };
+  });
+  $("q").oninput=function(e){query=e.target.value.trim();paint()};
+
+  /* auto-open when the code is in the link (#c=CODE) */
+  if(code){
+    $("codeIn").value=code;
+    load(code);
+  }else{
+    try{var saved=localStorage.getItem("farhetna_guests_code");if(saved)$("codeIn").value=saved}catch(e){}
+  }
+})();
+</script>
+</body>
+</html>
