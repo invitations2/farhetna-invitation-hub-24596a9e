@@ -1587,6 +1587,12 @@ html{scroll-padding-bottom:150px}
     <label for="addr">العنوان</label><input id="addr" placeholder="اكتبي العنوان هنا (المنطقة والمدينة)" data-demo="التجمع الخامس، القاهرة">
     <label for="map">لينك جوجل ماب (اختياري)</label><input id="map" type="url" placeholder="https://maps.app.goo.gl/...">
     <label for="wa">رقم واتساب لتأكيد الحضور (اختياري)</label><input id="wa" type="tel" inputmode="tel" placeholder="201xxxxxxxxx">
+    <label for="rmode">تأكيد الحضور يوصل فين؟</label>
+    <select id="rmode">
+      <option value="wa">على واتساب صاحبة الدعوة</option>
+      <option value="page">مفيش واتساب — الردود تتجمع في صفحة الحضور بالكود</option>
+    </select>
+    <div class="note">لو اخترتي «صفحة الحضور»: الضيف مش هيتبعت على واتساب خالص، وردّه بيتسجّل على طول. هتقدري تشوفي العدد الكلي للحضور والأسماء من صفحة الحضور بكود الدعوة.</div>
   </section>
 
   <section class="card">
@@ -2714,7 +2720,7 @@ function drawBuilder(){
 
 /* ---------------- data ---------------- */
 const HIDE_KEYS=["cd","map","rsvp","extra"];
-const FIELDS=["bism","groom","bride","kind","intro","date","time","venue","addr","map","wa","program","dressNote","notes","gift","mono","poem","closing","story","pBride","pGroom","brideEn","groomEn","venueEn","dressEn","witnesses","band","ipay","ipayName","ipayLink","dressLadies","dressGents"];
+const FIELDS=["bism","groom","bride","kind","intro","date","time","venue","addr","map","wa","rmode","program","dressNote","notes","gift","mono","poem","closing","story","pBride","pGroom","brideEn","groomEn","venueEn","dressEn","witnesses","band","ipay","ipayName","ipayLink","dressLadies","dressGents"];
 /* ---- garden art helpers ---- */
 function gFlower(x,y,r,c){let s="";for(let k=0;k<6;k++){const a=k*60*Math.PI/180;s+=`<ellipse cx="${(x+Math.cos(a)*r*.55).toFixed(1)}" cy="${(y+Math.sin(a)*r*.55).toFixed(1)}" rx="${r*.55}" ry="${r*.42}" transform="rotate(${k*60} ${(x+Math.cos(a)*r*.55).toFixed(1)} ${(y+Math.sin(a)*r*.55).toFixed(1)})" fill="${c}" opacity=".92"/>`;}
   return s+`<circle cx="${x}" cy="${y}" r="${r*.42}" fill="${c}" stroke="rgba(150,80,70,.25)"/><circle cx="${x}" cy="${y}" r="${r*.18}" fill="rgba(170,110,80,.5)"/>`;}
@@ -2754,6 +2760,19 @@ function save(){try{const o=collect();o.photos={hero:/^http/.test(PH.hero||"")?P
 FIELDS.forEach(f=>$(f).addEventListener("input",save));HIDE_KEYS.forEach(k=>$("h_"+k).addEventListener("change",save));$("surp").addEventListener("change",save);$("invLang").addEventListener("change",function(){$("invLang").dataset.set="1";save()});setTimeout(function(){var il=$("invLang");var sl="";try{sl=localStorage.getItem("farhetna_lang")}catch(x){}if(!il.dataset.set&&sl==="en"){il.value="en";save()}},0);$("bism").addEventListener("change",save);
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
 const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s.replace(/-/g,"+").replace(/_/g,"/")))));
+/* ---------------- RSVP mode: WhatsApp for the host, or saved replies she reads by code ---------------- */
+const rmodePage=o=>!!o&&o.rmode==="page";
+const RSVP_DEV=(()=>{try{const k="farhetna_dev";let v=localStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(k,v);}return v;}catch(e){return"";}})();
+function rsvpSlug(o){return (typeof INV_SLUG!=="undefined"&&INV_SLUG)||(o&&(o._slug||o.slug))||null;}
+async function rsvpSave(o,rec){const slug=rsvpSlug(o);if(!SB||!slug)return false;
+  try{const r=await SB.rpc("add_rsvp",{p_slug:String(slug).toLowerCase(),p_name:String(rec.name||"").trim().slice(0,80),p_attending:!!rec.attending,p_guests:Math.max(0,Math.min(50,parseInt(rec.guests,10)||0)),p_note:String(rec.note||"").trim().slice(0,300),p_device:RSVP_DEV});return !r.error;}catch(e){return false;}}
+async function rsvpPage(o,rec,setMsg,okMsg){
+  setMsg("بنجهّز ردّك…");
+  if(!rsvpSlug(o)||!SB){setMsg("ده مجرد معاينة — الرد بيتم تسجيله من لينك الدعوة");return false;}
+  const ok=await rsvpSave(o,rec);
+  setMsg(ok?okMsg:"مقدرناش نسجّل ردّك دلوقتي، جرّبي تاني بعد شوية");
+  return ok;}
+function rsvpMainLink(){try{const code=encodeURIComponent($("privCode").textContent.trim());const a=document.getElementById("guestsPageLink");if(a)a.href=CFG.site+"guests.html#c="+code;}catch(e){}}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2800);}
 
 /* ---------------- music engine (original, synthesized) ---------------- */
@@ -2827,8 +2846,17 @@ const Music={ctx:null,master:null,playing:null,timer:null,el:null,
       this.silent=new Audio(URL.createObjectURL(new Blob([buf],{type:"audio/wav"})));this.silent.loop=true;this.silent.setAttribute("playsinline","");}
     this.silent.play().catch(()=>{});
   },
+  playCustom(){
+    const url=customUrl;if(!url)return;
+    const el=new Audio();el.loop=true;el.preload="auto";el.setAttribute("playsinline","");this.el=el;let retried=false;
+    const go=u=>{el.src=u;try{el.load();}catch(e){}const p=el.play();if(p&&p.catch)p.catch(()=>{});};
+    el.onerror=()=>{if(this.el!==el||retried)return;retried=true;
+      fetch(url,{cache:"force-cache"}).then(r=>{if(!r.ok)throw new Error("audio "+r.status);return r.blob();})
+        .then(b=>{if(this.el!==el)return;go(URL.createObjectURL(b));}).catch(()=>{});};
+    go(url);
+  },
   play(id){this.stop();this.unlock();
-    if(id==="custom"){if(!customUrl)return;this.el=new Audio(customUrl);this.el.loop=true;this.el.play().catch(()=>{});this.playing=id;return;}
+    if(id==="custom"){if(!customUrl)return;this.playing=id;this.playCustom();return;}
     const tk=TRACKS.find(t=>t.id===id);
     if(tk&&tk.src){this.playing=id;const el=new Audio(tk.src);el.loop=true;el.preload="auto";el.setAttribute("playsinline","");this.el=el;
       el.onerror=()=>{if(this.el!==el)return;this.el=null;if(this.seq[id])this.playSeq(id);};el.play().catch(()=>{});return;}
@@ -3641,9 +3669,14 @@ $("rcptIn").onchange=async e=>{const f=e.target.files[0];if(!f)return;$("rcptTxt
   catch(err){receiptData=null;$("rcptTxt").textContent="الصورة دي مش شغالة، جربي سكرين شوت تاني";}};
 async function uploadSong(slug){
   const o=collect();if(!(o.music==="custom"&&customFile))return;
-  const ext=/\.(mp3|m4a|aac|wav|ogg|opus)$/i.test(customFile.name)?customFile.name.split(".").pop().toLowerCase():(/mp4|m4a|aac/.test(customFile.type)?"m4a":/ogg|opus/.test(customFile.type)?"ogg":/wav/.test(customFile.type)?"wav":"mp3");
+  const ty=(customFile.type||"").toLowerCase();
+  let ext=/\.(mp3|m4a|aac|mp4|wav|ogg|opus)$/i.test(customFile.name)?customFile.name.split(".").pop().toLowerCase():"";
+  if(ext==="mp4")ext="m4a";
+  if(!ext)ext=/mpeg|mp3/.test(ty)?"mp3":/m4a|mp4|aac/.test(ty)?"m4a":/ogg|opus/.test(ty)?"ogg":/wav/.test(ty)?"wav":"mp3";
+  if(ext==="opus")ext="ogg";
+  const mime={mp3:"audio/mpeg",m4a:"audio/mp4",aac:"audio/mp4",wav:"audio/wav",ogg:"audio/ogg"}[ext]||"audio/mpeg";
   const path=`${slug}/${Date.now()}.${ext}`;
-  const up=await SB.storage.from("songs").upload(path,customFile,{contentType:customFile.type||"audio/mpeg",upsert:false});
+  const up=await SB.storage.from("songs").upload(path,customFile,{contentType:mime,upsert:false,cacheControl:"31536000"});
   if(up.error)throw new Error("song");
   edit.songUrl=MEDIA("songs",path);customFile=null;}
 function showDone(slug,code,orderNo){
@@ -3652,6 +3685,7 @@ function showDone(slug,code,orderNo){
   $("finalLink").textContent=link;
   $("shareFinal").href=`https://wa.me/?text=${encodeURIComponent(`يسعدنا دعوتكم لـ${o.kind||"فرحنا"} 🤍\n${link}`)}`;
   $("privCode").textContent=code;
+  (function(){let a=document.getElementById("guestsPageLink");if(!a){a=document.createElement("a");a.id="guestsPageLink";a.className="btn wa";a.target="_blank";a.rel="noopener";a.style.marginTop="8px";a.textContent="صفحة الحضور — العدد والأسماء 📋";$("privWa").parentElement.appendChild(a);}a.href=CFG.site+"guests.html#c="+encodeURIComponent(code);})();
   $("privWa").href=`https://wa.me/?text=${encodeURIComponent(`🔒 كود تعديل دعوتي من رُوزا (متبعتهوش لحد):\n${code}\n\nللتعديل:\n${CFG.site}studio.html#e=${code}\n\nلينك الدعوة للضيوف:\n${link}`)}`;
   $("orderNo").hidden=!orderNo;$("pendNote").hidden=!orderNo;if(orderNo)$("orderNo").innerHTML=`رقم طلبك: <b>R-${orderNo}</b>`;
   $("getForm").hidden=true;$("getDone").hidden=false;}
