@@ -66,9 +66,11 @@ function shortInviteRedirect(request: Request): Response | null {
   if (!match) return null;
   const slug = match[1];
   if (RESERVED_PATHS.has(slug)) return null;
-  url.pathname = "/studio.html";
-  url.hash = `s=${slug}`;
-  return Response.redirect(url.toString(), 302);
+  // Relative Location works behind proxies and keeps the browser on the same host.
+  return new Response(null, {
+    status: 302,
+    headers: { location: `/studio.html#s=${slug}`, "cache-control": "no-store" },
+  });
 }
 
 export default {
