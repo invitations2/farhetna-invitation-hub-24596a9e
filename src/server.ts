@@ -64,8 +64,8 @@ function shortInviteRedirect(request: Request): Response | null {
   const url = new URL(request.url);
   const match = SHORT_LINK.exec(url.pathname);
   if (!match) return null;
-  const slug = match[1];
-  if (RESERVED_PATHS.has(slug)) return null;
+  const slug = match[1] ?? "";
+  if (!slug || RESERVED_PATHS.has(slug)) return null;
   // Relative Location works behind proxies and keeps the browser on the same host.
   return new Response(null, {
     status: 302,
