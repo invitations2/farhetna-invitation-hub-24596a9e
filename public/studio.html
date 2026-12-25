@@ -2915,10 +2915,13 @@ function render(o){
   $("dMap").href=o.map||("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(((o.venue||"")+" "+(o.addr||"")).trim()));
   const fmt=dt=>dt.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,""),end=new Date(when.getTime()+4*36e5);
   $("dCal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(`${o.kind||"فرح"} ${o.groom} و${o.bride}`)+`&dates=${fmt(when)}/${fmt(end)}&location=`+encodeURIComponent(((o.venue||"")+"، "+(o.addr||"")));
-  const wa=(o.wa||"").replace(/\D/g,"");$("rsvpSec").style.display=wa?"":"none";
-  $("rsvpForm").onsubmit=e=>{e.preventDefault();
+  const wa=(o.wa||"").replace(/\D/g,"");$("rsvpSec").style.display=(wa||rmodePage(o))?"":"none";$("rsvpForm").dataset.page=rmodePage(o)?"1":"0";$("rsvpForm").style.display="";const _rs=document.getElementById("rsvStat");if(_rs)_rs.remove();
+  $("rsvpForm").onsubmit=async e=>{e.preventDefault();
     const nm=$("rName").value.trim();if(!nm){$("rName").focus();return;}
     const yes=document.querySelector('input[name="att"]:checked').value==="yes";
+    if($("rsvpForm").dataset.page==="1"){const m0=$("rMsg")?$("rMsg").value.trim():"";let el=document.getElementById("rsvStat");
+      const setM=m=>{if(!el){el=document.createElement("p");el.id="rsvStat";el.setAttribute("role","status");el.style.cssText="margin:12px 0 0;text-align:center;font-weight:700;font-size:.95em";$("rsvpSec").appendChild(el);}el.textContent=m;};
+      const ok=await rsvpPage(null,{name:nm,attending:yes,guests:yes?1:0,note:m0},setM,yes?"تم وصول ردّك 🤍 مستنيينك!":"تم وصول ردّك 🤍 شكراً ليكي");if(ok)$("rsvpForm").style.display="none";return;}
     let t=yes?`أهلاً 🤍 أنا ${nm}، وبأكد حضوري ${o.kind||"الفرح"} ${o.groom} و${o.bride} إن شاء الله`:`أهلاً 🤍 أنا ${nm}، للأسف مش هقدر أحضر ${o.kind||"الفرح"} ${o.groom} و${o.bride}، ألف مبروك`;
     const msg=$("rMsg").value.trim();if(msg)t+="\n\n"+msg;
     const a=document.createElement("a");a.href=`https://wa.me/${wa}?text=`+encodeURIComponent(t);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();};
@@ -3052,7 +3055,7 @@ function renderRoyal(o){
     if(m.length>1){st.textContent=m.slice(1).join(" - ");sp.textContent="الساعة "+m[0];}else st.textContent=line;
     fitLine(st,st.textContent.length,5.4);d.append(st,sp);$("rTlItems").appendChild(d);io&&io.observe(d);});
   // rsvp
-  const wa=(o.wa||"").replace(/\D/g,"");$("rRsvp").style.display=wa?"":"none";
+  const wa=(o.wa||"").replace(/\D/g,"");$("rRsvp").style.display=(wa||rmodePage(o))?"":"none";$("rrForm").dataset.page=rmodePage(o)?"1":"0";
   document.querySelectorAll(".rr-opt").forEach(b=>b.setAttribute("aria-pressed","false"));$("rrSub").disabled=true;$("rrStatus").textContent="";
   $("rrForm").dataset.wa=wa;$("rrForm").dataset.who=`${o.kind||"الفرح"} ${o.groom} و${o.bride}`;
   // closing
@@ -3063,6 +3066,7 @@ document.querySelectorAll(".rr-opt").forEach(b=>b.onclick=()=>{document.querySel
 $("rrForm").onsubmit=e=>{e.preventDefault();const sel=document.querySelector('.rr-opt[aria-pressed="true"]');if(!sel)return;
   const nm=$("rrName").value.trim();if(!nm){$("rrStatus").textContent="من فضلك اكتب اسمك أولًا";$("rrName").focus();return;}
   const f=$("rrForm"),yes=sel.dataset.v==="yes";
+  if(f.dataset.page==="1"){const setM=m=>{$("rrStatus").textContent=m;};rsvpPage(null,{name:nm,attending:yes,guests:yes?1:0,note:""},setM,yes?"تم وصول ردّك 🤍 شكراً ليكي، مستنيينك!":"تم وصول ردّك 🤍 شكراً ليكي").then(ok=>{if(ok)$("rrSub").disabled=true;});return;}
   const t=yes?`السلام عليكم 🤍\nأنا ${nm}، وبإذن الله سأكون حاضرًا ${f.dataset.who}.`:`السلام عليكم 🤍\nأنا ${nm}، وللأسف لن أتمكن من حضور ${f.dataset.who}. ألف مبروك!`;
   const a=document.createElement("a");a.href=`https://wa.me/${f.dataset.wa}?text=`+encodeURIComponent(t);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
   $("rrStatus").textContent="تم فتح واتساب لإرسال ردّك، اضغط إرسال هناك لإتمامه.";};
@@ -3143,7 +3147,7 @@ function renderBab(o){
   if(o.gift)mood+=`<div class="bb-note gf"></div>`;if(o.notes)mood+=`<div class="bb-note nt"></div>`;
   $("bbMoodSec").style.display=mood?"":"none";$("bbMood").innerHTML=mood;
   const dn=$("bbMood").querySelector(".dn");if(dn)dn.textContent=o.dressNote||"";const gf=$("bbMood").querySelector(".gf");if(gf)gf.textContent=o.gift;const nt=$("bbMood").querySelector(".nt");if(nt)nt.textContent=o.notes;
-  const wa=(o.wa||"").replace(/\D/g,"");$("bbRsvpSec").style.display=wa?"":"none";$("bRsvpHost").appendChild($("rsvpForm"));
+  const wa=(o.wa||"").replace(/\D/g,"");$("bbRsvpSec").style.display=(wa||rmodePage(o))?"":"none";$("bRsvpHost").appendChild($("rsvpForm"));
   $("bbClose").textContent=(o.closing||"").trim()||"مستنيينكم تنوّروا فرحتنا\nوتكونوا جزء من أحلى يوم في عمرنا";
   $("bbEndN").textContent=(o.groom||"")+" & "+(o.bride||"");
 }
@@ -3167,7 +3171,7 @@ function renderFyk(o){
   $("fyVn").textContent=o.venue||"";$("fyAddr").textContent=o.addr||"";
   const q=encodeURIComponent(((o.venue||"")+" "+(o.addr||"")).trim());
   $("fyMapF").src=`https://www.google.com/maps?q=${q}&output=embed`;$("fyMap").href=o.map||`https://www.google.com/maps/search/?api=1&query=${q}`;$("fyCal").href=$("dCal").href;
-  const wa=(o.wa||"").replace(/\D/g,"");$("fyRsvpBox").style.display=wa?"":"none";$("fRsvpHost").appendChild($("rsvpForm"));
+  const wa=(o.wa||"").replace(/\D/g,"");$("fyRsvpBox").style.display=(wa||rmodePage(o))?"":"none";$("fRsvpHost").appendChild($("rsvpForm"));
   $("fyClose").textContent=(o.closing||"").trim()||"بكل حب ودعوات،\nمن عائلتينا";$("fyEnd").textContent=(o.groom||"")+" & "+(o.bride||"");
   const pe=$("fyPetals");if(!pe.children.length)for(let k=0;k<12;k++){const i=document.createElement("i");i.style.left=Math.random()*100+"%";i.style.animationDuration=(10+Math.random()*10)+"s";i.style.animationDelay=(-Math.random()*18)+"s";i.style.transform=`scale(${.6+Math.random()*.6})`;pe.appendChild(i);}
   clearInterval(fTimer);const tick=()=>{let s=Math.max(0,Math.floor((target-Date.now())/1000));
@@ -3247,10 +3251,11 @@ function renderIvy(o){
   $("ivMapF").src=`https://www.google.com/maps?q=${q}&output=embed`;$("ivMap").href=o.map||`https://www.google.com/maps/search/?api=1&query=${q}`;
   const ph=o.photos||{},alb=[ph.hero,...(ph.album||[])].filter(Boolean).slice(0,3);$("ivMemSec").style.display=alb.length?"":"none";$("ivMem").innerHTML="";
   alb.forEach(u=>{const d=document.createElement("div");d.style.backgroundImage=`url("${u}")`;$("ivMem").appendChild(d);});
-  const wa=(o.wa||"").replace(/\D/g,"");$("ivRsvpSec").style.display=wa?"":"none";
+  const wa=(o.wa||"").replace(/\D/g,"");$("ivRsvpSec").style.display=(wa||rmodePage(o))?"":"none";$("ivErr").dataset.page=rmodePage(o)?"1":"0";
   document.querySelectorAll(".iv-opt button").forEach(b=>b.setAttribute("aria-pressed","false"));$("ivErr").textContent="";
-  ivAlbInit(B,G);$("ivSend").onclick=()=>{const nm=$("ivName").value.trim(),sel=document.querySelector('.iv-opt button[aria-pressed="true"]');
+  ivAlbInit(B,G);$("ivSend").onclick=async()=>{const nm=$("ivName").value.trim(),sel=document.querySelector('.iv-opt button[aria-pressed="true"]');
     if(!nm){$("ivErr").textContent="Please write your name";return;}if(!sel){$("ivErr").textContent="Please choose if you'll attend";return;}
+    if($("ivErr").dataset.page==="1"){const yv=sel.dataset.v==="yes";rsvpPage(null,{name:nm,attending:yv,guests:yv?1:0,note:$("ivMsg").value.trim()},m=>{$("ivErr").textContent=m;},yv?"تم وصول ردّك 🤍 Thank you — can't wait to see you!":"تم وصول ردّك 🤍 Thank you for letting us know.");return;}
     let t=sel.dataset.v==="yes"?`Hello 🤍 This is ${nm}. I'll be there to celebrate the wedding of ${B} & ${G}, in sha Allah!`:`Hello 🤍 This is ${nm}. Sorry, I can't make it to the wedding of ${B} & ${G}. Congratulations!`;
     const m=$("ivMsg").value.trim();if(m)t+="\n\n"+m;window.open(`https://wa.me/${wa}?text=`+encodeURIComponent(t),"_blank");$("ivErr").textContent="WhatsApp opened, tap send to finish ♡";};
   $("ivEndN").textContent=(B+" & "+G).toUpperCase();
@@ -3300,9 +3305,10 @@ function renderSwn(o){
   const dc=(o.dressEn||"").trim();$("swDcL").style.display=$("swDc").style.display=dc?"":"none";$("swDc").textContent=dc;
   $("swNote").textContent="Your presence is the greatest gift.\nWe can't wait to share this day with you.";$("swNote").style.whiteSpace="pre-line";
   const ph=(o.photos||{}).hero;$("swVig2").style.backgroundImage=`url("${ph||SA.sun}")`;$("swVig2").style.backgroundPosition=ph?"center":"50% 70%";
-  const wa=(o.wa||"").replace(/\D/g,"");document.querySelector('#swn .sw-sl[data-i="4"]').dataset.skip=wa?"":"1";
-  $("swSend").onclick=()=>{const nm=$("swName").value.trim(),sel=document.querySelector('.sw-opt button[aria-pressed="true"]');
+  const wa=(o.wa||"").replace(/\D/g,"");document.querySelector('#swn .sw-sl[data-i="4"]').dataset.skip=(wa||rmodePage(o))?"":"1";$("swErr").dataset.page=rmodePage(o)?"1":"0";
+  $("swSend").onclick=async()=>{const nm=$("swName").value.trim(),sel=document.querySelector('.sw-opt button[aria-pressed="true"]');
     if(!nm){$("swErr").textContent="Please write your name";return;}if(!sel){$("swErr").textContent="Please choose a reply";return;}
+    if($("swErr").dataset.page==="1"){const yv=sel.dataset.v==="yes";rsvpPage(null,{name:nm,attending:yv,guests:yv?1:0,note:$("swMsg").value.trim()},m=>{$("swErr").textContent=m;},yv?"تم وصول ردّك 🤍 Can't wait to see you!":"تم وصول ردّك 🤍 Thank you for letting us know.");return;}
     let t=sel.dataset.v==="yes"?`Hello 🤍 This is ${nm}. I joyfully accept the invitation to the wedding of ${B} & ${G}!`:`Hello 🤍 This is ${nm}. I regretfully can't attend the wedding of ${B} & ${G}. Congratulations!`;
     const mm=$("swMsg").value.trim();if(mm)t+="\n\n"+mm;if(wa)window.open(`https://wa.me/${wa}?text=`+encodeURIComponent(t),"_blank");$("swErr").textContent="WhatsApp opened, tap send ♡";};
   const pe=$("swPetals");if(!pe.children.length)for(let k=0;k<16;k++){const i=document.createElement("i");i.style.left=(Math.random()*110)+"%";i.style.animationDuration=(9+Math.random()*9)+"s";i.style.animationDelay=(-Math.random()*16)+"s";pe.appendChild(i);}
@@ -3354,10 +3360,11 @@ function renderOlv(o){
   $("olDcTx").textContent=(o.dressEn||"").trim()||(o.dressNote||"").trim()||"We would be delighted if you support the palette of our day";
   const cols=(o.dress&&o.dress.length?o.dress.map(c=>[c,DRESSN[c]||""]):[["#4f5638","olive"],["#c9c0a0","sand"],["#efe8d8","cream"]]);
   $("olSw").innerHTML="";cols.forEach(([c,n],k)=>{const d=document.createElement("div");d.className="s";d.innerHTML=olBrush(c);d.querySelector("svg").style.transitionDelay=(.5+k*.35)+"s";const sp=document.createElement("span");sp.textContent=n;d.appendChild(sp);$("olSw").appendChild(d);});
-  const wa=(o.wa||"").replace(/\D/g,"");$("olRsvpSec").style.display=wa?"":"none";
+  const wa=(o.wa||"").replace(/\D/g,"");$("olRsvpSec").style.display=(wa||rmodePage(o))?"":"none";$("olErr").dataset.page=rmodePage(o)?"1":"0";
   document.querySelectorAll(".ol-opt button").forEach(b=>b.setAttribute("aria-pressed","false"));$("olErr").textContent="";
-  $("olSend").onclick=()=>{const nm=$("olName").value.trim(),sel=document.querySelector('.ol-opt button[aria-pressed="true"]');
+  $("olSend").onclick=async()=>{const nm=$("olName").value.trim(),sel=document.querySelector('.ol-opt button[aria-pressed="true"]');
     if(!nm){$("olErr").textContent="Please write your name · اكتب اسمك";return;}if(!sel){$("olErr").textContent="Please choose · اختار ردك";return;}
+    if($("olErr").dataset.page==="1"){const yv=sel.dataset.v==="yes";rsvpPage(null,{name:nm,attending:yv,guests:yv?1:0,note:$("olMsg").value.trim()},m=>{$("olErr").textContent=m;},yv?"تم وصول ردّك 🤍 نورتونا!":"تم وصول ردّك 🤍 شكراً ليكي");return;}
     let t=sel.dataset.v==="yes"?`Hello 🤍 أنا ${nm}، بأكد حضوري فرح ${B} & ${G} إن شاء الله`:`Hello 🤍 أنا ${nm}، للأسف مش هقدر أحضر فرح ${B} & ${G}، ألف مبروك`;
     const m=$("olMsg").value.trim();if(m)t+="\n\n"+m;window.open(`https://wa.me/${wa}?text=`+encodeURIComponent(t),"_blank");$("olErr").textContent="WhatsApp opened ♡ اضغط إرسال هناك";};
   $("olEnd").style.backgroundImage=`url("${user[0]||OA.p1}")`;$("olSign").textContent=`${B} & ${G}`;
@@ -3407,10 +3414,12 @@ function renderBrd(o){
   $("bdDc").textContent=(o.dressEn||"").trim()||(o.dressNote||"").trim()||"Formal attire · ملابس رسمية";
   const gm=(o.gift||"").match(/\d[\d\s-]{6,}\d/);$("bdGiftS").style.display=o.gift?"":"none";$("bdGift").textContent=o.gift||"";$("bdPayR").style.display=gm?"":"none";if(gm)$("bdPayN").textContent=gm[0];
   $("bdCopy").onclick=async()=>{try{await navigator.clipboard.writeText(gm[0].replace(/\D/g,""));$("bdCopy").textContent="COPIED ✓";}catch(e){}};
-  const wa=(o.wa||"").replace(/\D/g,"");$("bdP5").style.display=wa?"":"none";$("bdP5").classList.remove("ok");bdN=1;$("bdCnt").textContent="1";
-  $("bdSend").onclick=()=>{const nm=$("bdName").value.trim(),sel=document.querySelector('.bd-seg button[aria-pressed="true"]');$("bdName").classList.remove("bad");
+  const wa=(o.wa||"").replace(/\D/g,"");$("bdP5").style.display=(wa||rmodePage(o))?"":"none";$("bdErr").dataset.page=rmodePage(o)?"1":"0";$("bdP5").classList.remove("ok");bdN=1;$("bdCnt").textContent="1";
+  $("bdSend").onclick=async()=>{const nm=$("bdName").value.trim(),sel=document.querySelector('.bd-seg button[aria-pressed="true"]');$("bdName").classList.remove("bad");
     if(!nm){$("bdErr").textContent="Please write your name · اكتب اسمك";$("bdName").classList.add("bad");$("bdName").focus();return;}if(!sel){$("bdErr").textContent="Please choose your reply · اختار ردك";return;}
-    const yes=sel.dataset.v==="yes";let t=yes?`السلام عليكم 🤍\nأنا ${nm}، وبأكد حضوري فرح ${B} & ${G} إن شاء الله\nعدد الضيوف: ${bdN}`:`السلام عليكم 🤍\nأنا ${nm}، وللأسف مش هقدر أحضر فرح ${B} & ${G}. ألف مبروك!`;
+    const yes=sel.dataset.v==="yes";
+    if($("bdErr").dataset.page==="1"){const okT=yes?`Thank you, ${nm} ♡ we can't wait to see you`:`Thank you, ${nm} ♡ you'll be missed`;const ok=await rsvpPage(null,{name:nm,attending:yes,guests:yes?bdN:0,note:$("bdMsg").value.trim()},m=>{$("bdErr").textContent=m;},okT);if(ok){$("bdOkT").textContent=okT;$("bdP5").classList.add("ok");}return;}
+    let t=yes?`السلام عليكم 🤍\nأنا ${nm}، وبأكد حضوري فرح ${B} & ${G} إن شاء الله\nعدد الضيوف: ${bdN}`:`السلام عليكم 🤍\nأنا ${nm}، وللأسف مش هقدر أحضر فرح ${B} & ${G}. ألف مبروك!`;
     const m=$("bdMsg").value.trim();if(m)t+="\n\n"+m;const url=`https://wa.me/${wa}?text=`+encodeURIComponent(t);const w=window.open(url,"_blank");if(!w)location.href=url;
     $("bdOkT").textContent=yes?`Thank you, ${nm} ♡ we can't wait to see you`:`Thank you, ${nm} ♡ you'll be missed`;$("bdP5").classList.add("ok");};
   $("bdEN").textContent=`${B} & ${G}`;$("bdED").textContent=target.toLocaleDateString("en-GB",{day:"2-digit",month:"2-digit",year:"numeric",...tz}).replace(/\//g," · ");$("bdP0d").textContent=$("bdED").textContent;
@@ -3443,20 +3452,22 @@ function lvOpen(kind){const o=lvO;if(!o)return;const B=(o.brideEn||"").trim()||o
     (o.notes||"").split("\n").map(x=>x.trim()).filter(Boolean).forEach(n=>items.push([n,""]));
     h=`<div class="lv-cap">Guest manual · دليل الضيف</div><div class="lv-h">A few notes</div><div class="lv-rule"></div><div class="lv-chk">`+items.map(([a,b])=>`<div><span>${esc(a)}${b?`<small>${esc(b)}</small>`:""}</span></div>`).join("")+`</div>`+
       (o.gift?`<div class="lv-rule"></div><div class="lv-cap">A gift for the couple · هدية للعرسان</div><div class="lv-t" style="margin-top:6px">${esc(o.gift)}</div>`+((o.gift.match(/\d[\d\s-]{6,}\d/)||[])[0]?`<div class="lv-pay"><span>${esc(o.gift.match(/\d[\d\s-]{6,}\d/)[0])}</span><button class="lv-btn ln" style="width:auto;min-height:40px;margin:0;padding:0 16px" id="lvCopy">COPY</button></div>`:""):"");}
-  else if(kind==="rsvp"){const wa=(o.wa||"").replace(/\D/g,"");lvN=1;
+  else if(kind==="rsvp"){const wa=(o.wa||"").replace(/\D/g,"");lvN=1;$("lvErr").dataset.page=(rmodePage(o)||rmodePage(window.lvO))?"1":"0";
     h=`<div class="lv-f"><div style="text-align:center"><div class="lv-cap">Kindly reply · تأكيد الحضور</div><div class="lv-h">Will you join us?</div></div>
       <label>Full name <span>الاسم</span></label><input id="lvName" autocomplete="name"><label>Phone <span>الموبايل</span></label><input id="lvPhone" type="tel" inputmode="tel" autocomplete="tel">
       <label>Attendance <span>الحضور</span></label><div class="lv-seg"><button type="button" data-v="yes" aria-pressed="false">Joyfully accept<small>هحضر بإذن الله</small></button><button type="button" data-v="no" aria-pressed="false">Regretfully decline<small>مش هقدر</small></button></div>
       <div id="lvCntR"><label>Guests <span>عدد الضيوف</span></label><div class="lv-step"><button type="button" id="lvMinus">−</button><b id="lvCnt">1</b><button type="button" id="lvPlus">+</button></div></div>
       <label>A note for us <span>كلمة للعرسان</span></label><textarea id="lvMsg"></textarea><div class="lv-err" id="lvErr" role="alert"></div><button class="lv-btn" id="lvSend">SEND REPLY · إرسال</button></div>
-      <div class="lv-ok"><div class="lv-h" id="lvOkH">See you there</div><div class="lv-t" id="lvOkT" style="font-style:italic"></div><div class="lv-ar">ردّك جاهز على واتساب، اضغط إرسال هناك 🤍</div><button class="lv-btn ln" id="lvEdit">EDIT REPLY · تعديل</button></div>`;
+      <div class="lv-ok"><div class="lv-h" id="lvOkH">See you there</div><div class="lv-t" id="lvOkT" style="font-style:italic"></div><div class="lv-ar" id="lvOkA">ردّك جاهز على واتساب، اضغط إرسال هناك 🤍</div><button class="lv-btn ln" id="lvEdit">EDIT REPLY · تعديل</button></div>`;
     $("lvBody").innerHTML=h;
     box.querySelectorAll(".lv-seg button").forEach(b=>b.onclick=()=>{box.querySelectorAll(".lv-seg button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("lvCntR").style.display=b.dataset.v==="no"?"none":"";$("lvErr").textContent="";});
     $("lvMinus").onclick=()=>{lvN=Math.max(1,lvN-1);$("lvCnt").textContent=lvN;};$("lvPlus").onclick=()=>{lvN=Math.min(10,lvN+1);$("lvCnt").textContent=lvN;};
     $("lvEdit").onclick=()=>box.classList.remove("ok");
-    $("lvSend").onclick=()=>{const nm=$("lvName").value.trim(),sel=box.querySelector('.lv-seg button[aria-pressed="true"]');$("lvName").classList.remove("bad");
+    $("lvSend").onclick=async()=>{const nm=$("lvName").value.trim(),sel=box.querySelector('.lv-seg button[aria-pressed="true"]');$("lvName").classList.remove("bad");
       if(!nm){$("lvErr").textContent="Please write your name · اكتب اسمك";$("lvName").classList.add("bad");$("lvName").focus();return;}if(!sel){$("lvErr").textContent="Please choose your reply · اختار ردك";return;}
-      const yes=sel.dataset.v==="yes",ph=$("lvPhone").value.trim();let t=yes?`السلام عليكم 🤍\nأنا ${nm}، وبأكد حضوري فرح ${B} & ${G} إن شاء الله\nعدد الضيوف: ${lvN}`:`السلام عليكم 🤍\nأنا ${nm}، وللأسف مش هقدر أحضر فرح ${B} & ${G}. ألف مبروك!`;
+      const yes=sel.dataset.v==="yes",ph=$("lvPhone").value.trim();
+      if($("lvErr").dataset.page==="1"){const ok=await rsvpPage(null,{name:nm,attending:yes,guests:yes?lvN:0,note:$("lvMsg").value.trim()},m=>{$("lvErr").textContent=m;},yes?"Recorded 🤍 we can't wait to see you":"Recorded 🤍 thank you for letting us know");if(ok){$("lvOkH").textContent=yes?"See you there":"Thank you";$("lvOkT").textContent=`Thank you, ${nm}.`;const oka=document.getElementById("lvOkA");if(oka)oka.textContent="ردّك اتسجّل عندنا 🤍";box.classList.add("ok");}return;}
+      let t=yes?`السلام عليكم 🤍\nأنا ${nm}، وبأكد حضوري فرح ${B} & ${G} إن شاء الله\nعدد الضيوف: ${lvN}`:`السلام عليكم 🤍\nأنا ${nm}، وللأسف مش هقدر أحضر فرح ${B} & ${G}. ألف مبروك!`;
       if(ph)t+=`\nموبايل: ${ph}`;const m=$("lvMsg").value.trim();if(m)t+="\n\n"+m;const url=`https://wa.me/${wa}?text=`+encodeURIComponent(t);const w=window.open(url,"_blank");if(!w)location.href=url;
       $("lvOkH").textContent=yes?"See you there":"Thank you";$("lvOkT").textContent=yes?`Thank you, ${nm}. Your reply is ready in WhatsApp, just tap send.`:`Thank you, ${nm}. We'll miss you.`;box.classList.add("ok");};
     $("lvSheet").classList.add("open");return;}
@@ -3514,12 +3525,13 @@ function renderGld(o){
   $("gsDc").textContent=(o.dressEn||"").trim()||"Black Tie";$("gsDcTx").textContent=(o.dressNote||"").trim()||"Soft champagne, warm neutrals and timeless black";
   const cols=(o.dress&&o.dress.length?o.dress.map(c=>[c,DRESSN[c]||""]):[["#e6d6b8","champagne"],["#cbbfae","taupe"],["#2b2723","black"]]);
   $("gsSw").innerHTML="";cols.forEach(([c,n])=>{const d=document.createElement("div");const i=document.createElement("i");i.style.background=c;const sp=document.createElement("span");sp.textContent=n;d.append(i,sp);$("gsSw").appendChild(d);});
-  const wa=(o.wa||"").replace(/\D/g,"");$("gsS6").style.display=wa?"":"none";
+  const wa=(o.wa||"").replace(/\D/g,"");$("gsS6").style.display=(wa||rmodePage(o))?"":"none";$("gsErr").dataset.page=rmodePage(o)?"1":"0";
   gsN=1;$("gsCount").textContent="1";document.querySelectorAll(".gs-seg button").forEach(b=>b.setAttribute("aria-pressed","false"));$("gsErr").textContent="";
-  $("gsSend").onclick=()=>{const nm=$("gsName").value.trim(),sel=document.querySelector('.gs-seg button[aria-pressed="true"]');
+  $("gsSend").onclick=async()=>{const nm=$("gsName").value.trim(),sel=document.querySelector('.gs-seg button[aria-pressed="true"]');
     $("gsName").classList.remove("bad");
     if(!nm){$("gsErr").textContent="Please write your name · اكتب اسمك";$("gsName").classList.add("bad");$("gsName").focus();return;}if(!sel){$("gsErr").textContent="Please choose your reply · اختار ردك";return;}
     const yes=sel.dataset.v==="yes",phn=$("gsPhone").value.trim();
+    if($("gsErr").dataset.page==="1"){const okT=yes?"ردّك اتسجّل 🤍 شكراً ليكي، مستنيينك!":"ردّك اتسجّل 🤍 شكراً ليكي";const ok=await rsvpPage(null,{name:nm,attending:yes,guests:yes?gsN:0,note:$("gsMsg").value.trim()},m=>{$("gsErr").textContent=m;},okT);if(ok){$("gsErr").textContent="";$("gsDoneH").textContent=yes?"See you there":"Thank you";$("gsDoneT").textContent=`Thank you, ${nm}.`;$("gsDoneA").textContent="ردّك اتسجّل عندنا 🤍";document.querySelector("#gsS6 .gs-card").classList.add("ok");}return;}
     let t=yes?`السلام عليكم 🤍\nأنا ${nm}، وبأكد حضوري فرح ${B} & ${G} إن شاء الله\nعدد الضيوف: ${gsN}`:`السلام عليكم 🤍\nأنا ${nm}، وللأسف مش هقدر أحضر فرح ${B} & ${G}. ألف مبروك!`;
     if(phn)t+=`\nموبايل: ${phn}`;const m=$("gsMsg").value.trim();if(m)t+="\n\n"+m;const url=`https://wa.me/${wa}?text=`+encodeURIComponent(t);const w=window.open(url,"_blank");if(!w)location.href=url;
     $("gsErr").textContent="";$("gsDoneH").textContent=yes?"See you there":"Thank you";$("gsDoneT").textContent=yes?`Thank you, ${nm}. Your reply is ready in WhatsApp, just tap send.`:`Thank you, ${nm}. We'll miss you, your message is ready in WhatsApp.`;
