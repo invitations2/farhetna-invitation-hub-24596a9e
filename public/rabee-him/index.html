@@ -266,7 +266,7 @@ function waLink(r){var wa=String(D.wa||"").replace(/\D/g,"");if(!wa)return"";if(
   var m=EN_?(r.yes?("Hi ✨\nThis is "+r.name+", confirming I'll attend "+N+"'s birthday\nGuests: "+r.count):("Hi ✨\nThis is "+r.name+", sorry I can't make it to "+N+"'s birthday. Happy birthday to him 🤍"))+(r.msg?"\n\nMy message for "+N+":\n"+r.msg:""):r.yes?("أهلًا ✨\nأنا "+r.name+"، وبأكد حضوري عيد ميلاد "+N+" إن شاء الله\nعدد الحضور: "+r.count):("أهلًا ✨\nأنا "+r.name+"، وللأسف مش هقدر أحضر عيد ميلاد "+N+". كل سنة و"+(FEM?"هي":"هو")+" طيب 🤍");
   if(r.msg&&!EN_)m+="\n\nرسالتي لـ"+N+":\n"+r.msg;return"https://wa.me/"+wa+"?text="+encodeURIComponent(m)}
 function done(r,sub){$("rf").classList.add("hide");$("done").classList.remove("hide");$("dBig").textContent=T(r.yes?"مستنيينك ✨":"هتوحشنا 🤍");$("dSub").textContent=T(sub||(r.msg?"رسالتك وصلت وهتتقري يوم الحفلة 💌":"شكرًا إنك عرّفتنا. تقدر تعدّل ردك في أي وقت."));
-  var w=waLink(r);$("dWa").classList.toggle("hide",!w||MODE!=="live");if(w)$("dWa").href=w}
+  var w=waLink(r);$("dWa").classList.toggle("hide",!w||MODE!=="live"||D.rmode==="page");if(w&&D.rmode!=="page")$("dWa").href=w}
 $("dEdit").onclick=function(){$("done").classList.add("hide");$("rf").classList.remove("hide")};
 try{var prev=JSON.parse(localStorage.getItem(RK)||"null");if(prev&&MODE==="live"){$("rn").value=prev.name;cnt=prev.count||1;showCnt();$("rm").value=prev.msg||"";document.querySelector('.two button[data-a="'+(prev.yes?1:0)+'"]').click();done(prev,"ردك وصل قبل كده. تقدر تعدّله في أي وقت.")}}catch(e){}
 $("rf").onsubmit=function(e){e.preventDefault();var r={name:$("rn").value.trim(),yes:att,count:att?cnt:0,msg:$("rm").value.trim()};$("err").textContent="";
@@ -274,9 +274,9 @@ $("rf").onsubmit=function(e){e.preventDefault();var r={name:$("rn").value.trim()
   if(MODE!=="live"){done(r,MODE==="preview"?"ده عرض معاينة، فالرد مش بيتسجل.":"دي دعوة تجريبية، فالرد مش بيتسجل. في الدعوة الحقيقية الرسالة بتوصل لأصحاب الحفلة.");return}
   var btn=$("send"),lbl=btn.querySelector("span");btn.disabled=true;lbl.textContent=T("بنبعت ردك…");var fin=function(){btn.disabled=false;lbl.textContent=T("ابعت الرد")};
   var toWa=function(){var w=waLink(r);if(w){$("err").textContent=T("هنحوّلك لواتساب تبعت ردك…");setTimeout(function(){location.href=w},800)}else $("err").textContent=T("معرفناش نسجّل الرد. اتأكد من النت وجرب تاني.");fin()};
-  if(!D.slug){toWa();return}
+  if(!D.slug){D.rmode==="page"?done(r):toWa();return}
   fetch(SB.url+"/rest/v1/rpc/add_rsvp",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB.key,Authorization:"Bearer "+SB.key},body:JSON.stringify({p_slug:D.slug,p_name:r.name,p_attending:r.yes,p_guests:r.count,p_note:r.msg,p_device:DEV})})
-  .then(function(res){if(!res.ok)throw new Error(res.status);try{localStorage.setItem(RK,JSON.stringify(r))}catch(e){}fin();done(r)}).catch(toWa)};
+  .then(function(res){if(!res.ok)throw new Error(res.status);try{localStorage.setItem(RK,JSON.stringify(r))}catch(e){}fin();done(r)}).catch(function(){D.rmode==="page"?done(r):toWa()})};
 setTimeout(function(){var b=$("fhBack");if(b)b.href="../birthday/"},1600);
 if(D.demo&&!MODE){var lb=document.createElement("a");lb.id="rbLang";lb.textContent=EN_?"ع":"EN";lb.href="?lang="+(EN_?"ar":"en");document.body.appendChild(lb)}
 })();

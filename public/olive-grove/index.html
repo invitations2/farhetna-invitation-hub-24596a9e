@@ -287,7 +287,7 @@ function waLink(r){var wa=String(D.wa||"").replace(/\D/g,"");if(!wa)return"";if(
   var m=r.yes?("السلام عليكم 🤍\nأنا "+r.name+"، وبأكد حضوري فرح "+B+" و"+G+" إن شاء الله\nالكبار: "+r.adults+(r.kids?"\nالأطفال: "+r.kids:"")):("السلام عليكم 🤍\nأنا "+r.name+"، وللأسف مش هقدر أحضر فرح "+B+" و"+G+". ألف مبروك!");
   var x=extra(r);if(x&&r.yes)m+="\n"+x;if(r.msg)m+="\n\n"+r.msg;return"https://wa.me/"+wa+"?text="+encodeURIComponent(m)}
 function done(r,sub){$("rf").classList.add("hide");$("done").classList.remove("hide");$("dBig").textContent=r.yes?"مستنيينكم 🤍":"هتوحشونا";$("dSub").textContent=sub||"شكرًا إنكم عرّفتونا. تقدروا تعدّلوا الرد في أي وقت.";
-  var w=waLink(r);$("dWa").classList.toggle("hide",!w||MODE!=="live");if(w)$("dWa").href=w}
+  var w=waLink(r);$("dWa").classList.toggle("hide",!w||MODE!=="live"||D.rmode==="page");if(w&&D.rmode!=="page")$("dWa").href=w}
 $("dEdit").onclick=function(){$("done").classList.add("hide");$("rf").classList.remove("hide")};
 try{var prev=JSON.parse(localStorage.getItem(RK)||"null");if(prev&&MODE==="live"){$("rn").value=prev.name;C.ad=prev.adults||1;C.ki=prev.kids||0;showC();$("tr").checked=!!prev.tr;$("st").checked=!!prev.st;$("rm").value=prev.msg||"";document.querySelector('.yn button[data-a="'+(prev.yes?1:0)+'"]').click();done(prev,"ردكم وصل قبل كده. تقدروا تعدّلوه في أي وقت.")}}catch(e){}
 $("rf").onsubmit=function(e){e.preventDefault();var r={name:$("rn").value.trim(),yes:att,adults:att?C.ad:0,kids:att?C.ki:0,tr:att&&$("tr").checked,st:att&&$("st").checked,msg:$("rm").value.trim()};$("err").textContent="";
@@ -295,10 +295,10 @@ $("rf").onsubmit=function(e){e.preventDefault();var r={name:$("rn").value.trim()
   if(MODE!=="live"){done(r,MODE==="preview"?"ده عرض معاينة، فالرد مش بيتسجل.":"دي دعوة تجريبية، فالرد مش بيتسجل. في الدعوة الحقيقية بيوصل للعروسين.");return}
   var btn=$("send"),lbl=btn.querySelector("span");btn.disabled=true;lbl.textContent="بنبعت ردكم…";var fin=function(){btn.disabled=false;lbl.textContent="تأكيد الحضور"};
   var toWa=function(){var w=waLink(r);if(w){$("err").textContent="هنحوّلكم لواتساب تبعتوا الرد…";setTimeout(function(){location.href=w},800)}else $("err").textContent="معرفناش نسجّل الرد. اتأكدوا من النت وجربوا تاني.";fin()};
-  if(!D.slug){toWa();return}
+  if(!D.slug){D.rmode==="page"?done(r):toWa();return}
   var note=[extra(r),r.msg].filter(Boolean).join("\n");
   fetch(SB.url+"/rest/v1/rpc/add_rsvp",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB.key,Authorization:"Bearer "+SB.key},body:JSON.stringify({p_slug:D.slug,p_name:r.name,p_attending:r.yes,p_guests:r.adults+r.kids,p_note:note,p_device:DEV})})
-  .then(function(res){if(!res.ok)throw new Error(res.status);try{localStorage.setItem(RK,JSON.stringify(r))}catch(e){}fin();done(r)}).catch(toWa)};
+  .then(function(res){if(!res.ok)throw new Error(res.status);try{localStorage.setItem(RK,JSON.stringify(r))}catch(e){}fin();done(r)}).catch(function(){D.rmode==="page"?done(r):toWa()})};
 }
 })();
 </script>

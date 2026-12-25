@@ -29,7 +29,7 @@ function music(o){if(!o.music||o.music==="design")return null;if(o.music==="none
   if(o.music==="custom")return o.songUrl||null;return"../music-"+o.music+".mp3"}
 var ENV={ilr:["ivory","sage","powder","blush"],bhy:["powder","sage","blush","ivory"]};
 
-window.farhetnaData=function(key){
+function _fd(key){
   if(!raw)return null;var o=raw;
   var hasEn=!!(o.groomEn&&o.brideEn),prog=parseProgram(o.program);
   var album=(o.photos&&o.photos.album||[]).filter(function(u){return u&&/^(https?:|data:|blob:)/.test(u)});
@@ -136,6 +136,8 @@ window.farhetnaData=function(key){
       closing:o.closing||"",notes:o.notes||"",music:mu||null,slug:String(o._slug||"").toLowerCase()};}
   return base;
 };
+/* rmode="page": reply is saved to the guest list page instead of WhatsApp */
+window.farhetnaData=function(key){var r=_fd(key);if(r&&raw&&raw.rmode==="page")r.rmode="page";return r};
 
 /* RSVP from a real invitation goes to the couple's WhatsApp (same as the studio designs) */
 window.farhetnaRsvp=function(r){

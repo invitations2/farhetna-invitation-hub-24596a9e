@@ -498,11 +498,11 @@ $("rf").onsubmit=function(e){e.preventDefault();if(att===null)return;var r={name
   if(MODE!=="live"){okShow(r,MODE==="preview"?"ده عرض معاينة، فالرد مش بيتسجل.":"دي دعوة تجريبية، فالرد مش بيتسجل.");return}
   var btn=$("send");btn.disabled=true;var fin=function(){btn.disabled=false};
   var toWa=function(){var w=waLink(r);if(w){$("err").textContent="هنحوّلك للواتساب عشان تبعت ردك…";setTimeout(function(){location.href=w},800)}else $("err").textContent="حصلت مشكلة، جرّب تاني بعد شوية";fin()};
-  if(!D.slug){toWa();return}
+  if(!D.slug){D.rmode==="page"?done(r):toWa();return}
   fetch(SB.url+"/rest/v1/rpc/add_rsvp",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB.key,Authorization:"Bearer "+SB.key},
     body:JSON.stringify({p_slug:D.slug,p_name:r.name,p_attending:r.yes,p_guests:r.count,p_note:"",p_device:DEV})})
   .then(function(res){if(!res.ok)throw new Error(res.status);return res.json()})
-  .then(function(){try{localStorage.setItem(RK,JSON.stringify(r))}catch(e){}fin();okShow(r)}).catch(toWa)};
+  .then(function(){try{localStorage.setItem(RK,JSON.stringify(r))}catch(e){}fin();okShow(r)}).catch(function(){D.rmode==="page"?done(r):toWa()})};
 
 
 })();

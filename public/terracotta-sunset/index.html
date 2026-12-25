@@ -399,10 +399,10 @@ $('#rsvp').addEventListener('submit',e=>{e.preventDefault();const err=$('#fErr')
   if(MODE!=='live'){showDone(rec,MODE==='preview'?t('prev'):t('demo'));return}
   const b=$('#fSend');b.disabled=true;b.textContent=t('sending');const back=()=>{b.disabled=false;b.textContent=t('send')};
   const toWa=()=>{const w=waLink(rec);if(w){err.textContent=t('toWa');setTimeout(()=>{location.href=w},800)}else err.textContent=t('eNet');back()};
-  if(!D.slug){toWa();return}
+  if(!D.slug){D.rmode==="page"?done(r):toWa();return}
   fetch(SB.url+'/rest/v1/rpc/add_rsvp',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB.key,Authorization:'Bearer '+SB.key},
     body:JSON.stringify({p_slug:D.slug,p_name:name,p_attending:rec.attending,p_guests:rec.guests,p_note:rec.message.slice(0,300),p_device:DEV})})
-  .then(r=>{if(!r.ok)throw new Error(r.status);back();showDone(rec)}).catch(toWa)});
+  .then(r=>{if(!r.ok)throw new Error(r.status);back();showDone(rec)}).catch(function(){D.rmode==="page"?done(r):toWa()})});
 
 function setPlay(v){const b=$('#play');b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)}
 $('#play').onclick=()=>{if(Music.on){Music.stop();setPlay(false)}else Music.start().then(ok=>{if(ok)setPlay(true)})};
