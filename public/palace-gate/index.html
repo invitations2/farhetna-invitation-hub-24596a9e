@@ -400,11 +400,11 @@ $("rf").onsubmit=function(e){e.preventDefault();if(att===null)return;var r={name
   if(MODE!=="live"){okShow(r,MODE==="preview"?t("prevNote"):t("demoNote"));return}
   var btn=$("send");btn.disabled=true;btn.textContent=t("sending");var fin=function(){btn.disabled=false;btn.textContent=t("send")};
   var toWa=function(){var w=waLink(r);if(w){$("err").textContent=t("toWa");setTimeout(function(){location.href=w},800)}else $("err").textContent=t("errNet");fin()};
-  if(!D.slug){D.rmode==="page"?done(r):toWa();return}
+  if(!D.slug){D.rmode==="page"?okShow(r):toWa();return}
   fetch(SB.url+"/rest/v1/rpc/add_rsvp",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB.key,Authorization:"Bearer "+SB.key},
     body:JSON.stringify({p_slug:D.slug,p_name:r.name,p_attending:r.yes,p_guests:r.count,p_note:r.msg,p_device:DEV})})
   .then(function(res){if(!res.ok)throw new Error(res.status);return res.json()})
-  .then(function(){try{localStorage.setItem(RK,JSON.stringify(r))}catch(e){}fin();okShow(r);if(navigator.vibrate)navigator.vibrate([8,30,8])}).catch(function(){D.rmode==="page"?done(r):toWa()})};
+  .then(function(){try{localStorage.setItem(RK,JSON.stringify(r))}catch(e){}fin();okShow(r);if(navigator.vibrate)navigator.vibrate([8,30,8])}).catch(function(){D.rmode==="page"?okShow(r):toWa()})};
 
 /* opening: seal presses, softens away; then the four flaps part from the centre */
 var R=matchMedia("(prefers-reduced-motion:reduce)").matches?.1:1,opened=false;

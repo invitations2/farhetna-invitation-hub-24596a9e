@@ -510,12 +510,12 @@ $("rf").onsubmit=function(e){e.preventDefault();var r={name:$("rn").value.trim()
   function ok(){try{localStorage.setItem(RK,JSON.stringify(r))}catch(e){}fin();rsDone(r);var b=btn.getBoundingClientRect();burst(b.left+b.width/2,b.top,40);if(navigator.vibrate)navigator.vibrate([8,30,8])}
   if(MODE!=="live"){setTimeout(ok,400);return}   /* demo / preview: nothing is sent */
   var msg="تأكيد حضور فرح "+CP.groom+" و"+CP.bride+" 🤍\nالاسم: "+r.name+"\n"+(r.yes?"الرد: هحضر بإذن الله 🤍\nالعدد: "+r.count:"الرد: مش هقدر أحضر")+(r.msg?"\nرسالة: "+r.msg:"");
-  var url=WA?"https://wa.me/"+WA+"?text="+encodeURIComponent(msg):"";if(url)$("dWa").href=url;
+  var url=(WA&&CP.rmode!=="page")?"https://wa.me/"+WA+"?text="+encodeURIComponent(msg):"";if(url)$("dWa").href=url;$("dWa").style.display=url?"":"none";
   function viaWa(){document.querySelector(".rs").classList.add("viaWa");if(url){ok();setTimeout(function(){location.href=url},650)}else{fin();$("err").textContent="حصلت مشكلة، جرّب تاني بعد شوية"}}
-  if(!SLUG){viaWa();return}
+  if(!SLUG){if(CP.rmode==="page"){fin();$("err").textContent="حصلت مشكلة، جرّب تاني بعد شوية"}else viaWa();return}
   fetch(SB.url+"/rest/v1/rpc/add_rsvp",{method:"POST",headers:{"Content-Type":"application/json",apikey:SB.key,Authorization:"Bearer "+SB.key},
     body:JSON.stringify({p_slug:SLUG,p_name:r.name,p_attending:r.yes,p_guests:r.count,p_note:r.msg,p_device:DEV})})
-  .then(function(res){if(!res.ok)throw new Error(res.status);ok()}).catch(viaWa)};
+  .then(function(res){if(!res.ok)throw new Error(res.status);ok()}).catch(function(){if(CP.rmode==="page"){fin();$("err").textContent="حصلت مشكلة، جرّب تاني بعد شوية"}else viaWa()})};
 
 /* ---------- opening the envelope ---------- */
 var gate=$("gate"),img=scene.querySelector("img"),opened=false;

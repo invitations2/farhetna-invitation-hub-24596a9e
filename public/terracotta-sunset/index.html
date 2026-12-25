@@ -391,7 +391,7 @@ const DEV=(()=>{try{const k='farhetna_dev';let v=localStorage.getItem(k);if(!v){
 function waLink(r){let wa=String(D.wa||'').replace(/\D/g,'');if(!wa)return'';if(/^0/.test(wa))wa='2'+wa;const B=D.bride||D.brideEn,G=D.groom||D.groomEn;
   let m=r.attending?`السلام عليكم 🤍\nأنا ${r.name}، وبأكد حضوري فرح ${B} و${G} إن شاء الله\nعدد الحضور: ${r.guests}`:`السلام عليكم 🤍\nأنا ${r.name}، وللأسف مش هقدر أحضر فرح ${B} و${G}. ألف مبروك!`;if(r.message)m+='\n'+r.message;return'https://wa.me/'+wa+'?text='+encodeURIComponent(m)}
 function showDone(rec,note){$('#fBody').hidden=true;const d=$('#fDone');d.hidden=false;const w=waLink(rec);
-  d.innerHTML=`<div class="done"><div class="big">${t('thanks')}${esc(rec.name)}</div><p style="font-size:18px;margin-top:6px">${rec.attending?t('yesMsg')+N(rec.guests)+' '+(rec.guests>1?t('guestsW'):t('guest')):t('noMsg')}</p>${note?`<small>${note}</small>`:''}${w&&MODE==='live'?`<a class="wa" href="${esc(w)}" target="_blank" rel="noopener">${t('waToo')}</a>`:''}</div>`}
+  d.innerHTML=`<div class="done"><div class="big">${t('thanks')}${esc(rec.name)}</div><p style="font-size:18px;margin-top:6px">${rec.attending?t('yesMsg')+N(rec.guests)+' '+(rec.guests>1?t('guestsW'):t('guest')):t('noMsg')}</p>${note?`<small>${note}</small>`:''}${w&&MODE==='live'&&D.rmode!=='page'?`<a class="wa" href="${esc(w)}" target="_blank" rel="noopener">${t('waToo')}</a>`:''}</div>`}
 $('#rsvp').addEventListener('submit',e=>{e.preventDefault();const err=$('#fErr'),name=$('#fName').value.trim();err.textContent='';
   if(name.length<2){err.textContent=t('eName');$('#fName').focus();return}
   if(st.att===null){err.textContent=t('eAns');return}
@@ -399,10 +399,10 @@ $('#rsvp').addEventListener('submit',e=>{e.preventDefault();const err=$('#fErr')
   if(MODE!=='live'){showDone(rec,MODE==='preview'?t('prev'):t('demo'));return}
   const b=$('#fSend');b.disabled=true;b.textContent=t('sending');const back=()=>{b.disabled=false;b.textContent=t('send')};
   const toWa=()=>{const w=waLink(rec);if(w){err.textContent=t('toWa');setTimeout(()=>{location.href=w},800)}else err.textContent=t('eNet');back()};
-  if(!D.slug){D.rmode==="page"?done(r):toWa();return}
+  if(!D.slug){D.rmode==="page"?showDone(rec):toWa();return}
   fetch(SB.url+'/rest/v1/rpc/add_rsvp',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB.key,Authorization:'Bearer '+SB.key},
     body:JSON.stringify({p_slug:D.slug,p_name:name,p_attending:rec.attending,p_guests:rec.guests,p_note:rec.message.slice(0,300),p_device:DEV})})
-  .then(r=>{if(!r.ok)throw new Error(r.status);back();showDone(rec)}).catch(function(){D.rmode==="page"?done(r):toWa()})});
+  .then(r=>{if(!r.ok)throw new Error(r.status);back();showDone(rec)}).catch(function(){D.rmode==="page"?showDone(rec):toWa()})});
 
 function setPlay(v){const b=$('#play');b.classList.toggle('on',v);b.setAttribute('aria-pressed',v)}
 $('#play').onclick=()=>{if(Music.on){Music.stop();setPlay(false)}else Music.start().then(ok=>{if(ok)setPlay(true)})};
