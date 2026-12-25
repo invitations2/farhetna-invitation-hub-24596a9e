@@ -1364,6 +1364,8 @@ body.inviting #builder{display:none}
 .demo-tag{position:fixed;top:14px;left:14px;z-index:40;background:rgba(109,31,47,.9);color:#fff;font-size:.8rem;font-weight:700;padding:7px 14px;border-radius:30px;pointer-events:none}
 .loading-inv{position:fixed;inset:0;z-index:300;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#f7efe6;font-family:"Aref Ruqaa",serif;color:#6d1f2f;font-size:1.6rem;text-align:center;padding:30px}
 .loading-inv small{font-family:Cairo;font-size:.95rem;color:#8a6b6f}
+/* Guest links (#s=slug / #i=data) hide the designer from the very first paint */
+html.guest-boot #builder,html.guest-boot .stbar,html.guest-boot .wz-bot,html.guest-boot #hlpBtn,html.guest-boot .wa-help{display:none!important}
 </style>
 <style id="farhetna-brand">
 /* ===== Roza burgundy + ivory identity for the studio UI only (invitations keep their own colours) ===== */
@@ -1530,6 +1532,9 @@ html{scroll-padding-bottom:150px}
 </style>
 </head>
 <body>
+<script>/* Guest invitation links must open straight on the invitation, never on the designer */
+(function(){try{if(/[#&?](?:s|i)=/.test(location.hash+location.search))document.documentElement.classList.add("guest-boot");}catch(e){}})();
+</script>
 
 <!-- ================= BUILDER ================= -->
 <main id="builder">

@@ -47,9 +47,35 @@ function isH3SwallowedErrorBody(body: string): boolean {
 // Hosting compresses every response at the edge. Never compress a body (gzip, brotli,
 // CompressionStream) or set content-encoding here or in a server route: the body gets encoded
 // twice and renders garbled.
+// Short guest links like /omar-malika must open the invitation itself, without the site
+// home page or the designer showing first. Redirecting at the HTTP level (before the React
+// router renders anything) keeps the whole journey to a single instant redirect.
+const SHORT_LINK = /^\/([a-z0-9][a-z0-9-]{1,38}[a-z0-9])$/;
+// Never treat real pages, folders or files in public/ as an invitation slug.
+const RESERVED_PATHS = new Set([
+  "auth", "albums", "orders", "api", "studio", "public", "assets", "m", "cine",
+  "birthday", "sebou", "memories", "magazine", "robots", "manifest", "site-assets",
+  "new-designs.html",
+]);
+
+function shortInviteRedirect(request: Request): Response | null {
+  const method = request.method.toUpperCase();
+  if (method !== "GET" && method !== "HEAD") return null;
+  const url = new URL(request.url);
+  const match = SHORT_LINK.exec(url.pathname);
+  if (!match) return null;
+  const slug = match[1];
+  if (RESERVED_PATHS.has(slug)) return null;
+  url.pathname = "/studio.html";
+  url.hash = `s=${slug}`;
+  return Response.redirect(url.toString(), 302);
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const direct = shortInviteRedirect(request);
+      if (direct) return direct;
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);
